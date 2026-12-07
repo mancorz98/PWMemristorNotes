@@ -17,7 +17,7 @@
 *.bak
 
 # Compiled documents (rebuild from .tex)
-main_pl.pdf
+# main_pl.pdf
 report/main.pdf
 report/*/standalone.pdf
 
