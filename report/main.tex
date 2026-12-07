@@ -1,0 +1,14 @@
+% Test build of the report sections:  pdflatex main && bibtex main && pdflatex main && pdflatex main
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx,amsmath,booktabs}
+\usepackage[european]{circuitikz}
+\usetikzlibrary{decorations.pathreplacing}
+\newcommand{\measdir}{measurements}
+\newcommand{\fitdir}{fitting}
+\begin{document}
+\input{measurements/measurements}
+\input{fitting/fitting}
+\bibliographystyle{ieeetr}
+\bibliography{fitting/references}
+\end{document}

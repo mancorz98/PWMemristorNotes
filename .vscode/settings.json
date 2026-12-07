@@ -1,0 +1,29 @@
+{
+  "workbench.colorCustomizations": {
+    "textMateRules": [
+      {
+        "scope": [
+          "variable.parameter",
+          "variable.parameter.function",
+          "meta.parameter.type.variable",
+          "variable.other.readwrite.parameter"
+        ],
+        "settings": {
+          "foreground": "#ff00e6",
+          "fontStyle": "italic"
+        }
+      }
+    ],
+    "activityBar.background": "#05284A",
+    "titleBar.activeBackground": "#063867",
+    "titleBar.activeForeground": "#F8FBFF",
+    "titleBar.inactiveBackground": "#05284A",
+    "titleBar.inactiveForeground": "#F8FBFF",
+    "statusBar.background": "#05284A",
+    "statusBar.foreground": "#F8FBFF",
+    "statusBar.debuggingBackground": "#05284A",
+    "statusBar.debuggingForeground": "#F8FBFF",
+    "statusBar.noFolderBackground": "#05284A",
+    "statusBar.noFolderForeground": "#F8FBFF"
+  }
+}

@@ -1,0 +1,11 @@
+% Compile check of the fitting section on its own (references to the Measurements section show as ??):
+%   pdflatex standalone && bibtex standalone && pdflatex standalone && pdflatex standalone
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx,amsmath,booktabs}
+\newcommand{\fitdir}{.}
+\begin{document}
+\input{fitting}
+\bibliographystyle{ieeetr}
+\bibliography{references}
+\end{document}

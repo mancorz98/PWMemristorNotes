@@ -1,0 +1,1109 @@
+\documentclass[11pt, oneside]{article} 
+\usepackage{amsmath, amsthm, amssymb, wasysym, verbatim, bbm, color, geometry}
+\usepackage{amsfonts}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[polish]{babel}
+\usepackage{csquotes}
+\usepackage{icomma} % 3,14 in math without extra space
+\usepackage[nottoc]{tocbibind}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage[american]{circuitikz}
+\usepackage{listings}
+\usepackage{float}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{subcaption}
+\usepackage[mode=image]{standalone}   % always use the PDF
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{longtable}
+
+\pgfplotsset{compat=1.18}
+\usepackage{bm}
+\sisetup{output-decimal-marker={,}, group-separator={\,}, range-phrase={--}, range-units=single}
+
+\tikzstyle{startstop} = [rectangle, rounded corners, 
+minimum width=3cm, 
+minimum height=1cm,
+text centered, 
+draw=black, 
+fill=red!30]
+
+\tikzstyle{io} = [trapezium, 
+trapezium stretches=true, % A later addition
+trapezium left angle=70, 
+trapezium right angle=110, 
+minimum width=3cm, 
+minimum height=1cm, text centered, 
+rounded corners,
+draw=black, fill=blue!30]
+
+\tikzstyle{process} = [rectangle, 
+minimum width=3cm, 
+minimum height=1cm, 
+text centered, 
+text width=5cm, 
+draw=black, 
+rounded corners,
+fill=orange!30]
+
+\tikzstyle{decision} = [diamond, 
+minimum width=3cm, 
+minimum height=1cm, 
+text centered, 
+draw=black, 
+aspect=2,
+rounded corners,
+fill=green!30]
+\tikzstyle{arrow} = [thick,->,>=stealth]
+
+
+\usetikzlibrary{babel, shapes.geometric, arrows, arrows.meta}
+
+% \usetikzlibrary{external}
+% \tikzexternalize[prefix=figures/]
+\newcommand{\subwidth}{0.45\linewidth}
+
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+\lstset{style=mystyle}
+
+% \ctikzset{current arrow scale=1.5} 
+\usepackage{hyperref} % Loads the hyperref package for hyperlinks
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{amsfonts}
+\usepackage{mathbbol}
+
+% \catcode`_=\active
+% \def_#1{\sb{\mathrm{#1}}}
+
+
+\pgfplotsset{compat=1.18} % Set the compatibility level for pg
+\usetikzlibrary{shapes.geometric, arrows, positioning, fit, backgrounds}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=cyan,
+    urlcolor=blue!60,
+    breaklinks=true,
+}
+
+
+
+
+
+\newcommand{\workSource}[2]{Tekst dostępny pod adresem: \href{#1}{#2}}
+
+
+
+\DeclareMathSizes{12}{12}{10}{8}
+\makeatletter
+\renewcommand\normalsize{%
+\@setfontsize\normalsize{12pt}{13.5pt}% Will look incredibly crabbed if line height is too small
+\abovedisplayskip 10\p@ \@plus2\p@ \@minus5\p@%
+\abovedisplayshortskip \z@ \@plus2\p@%
+\belowdisplayshortskip 5\p@ \@plus2\p@ \@minus3\p@%
+\belowdisplayskip \abovedisplayskip%
+\let\@listi\@listI%
+}
+\normalsize  
+\makeatother
+
+
+
+\usepackage[style=numeric, 
+            backend=biber,
+           ]{biblatex}
+           
+\addbibresource{report/fitting/references.bib} % Replace with your .bib file name
+
+\geometry{tmargin=.75in, bmargin=.75in, lmargin=.75in, rmargin = .75in}  
+
+% \usepackage{fontspec}
+% \setmainfont[]{Palatino}
+
+\newcommand{\Cdot}{\boldsymbol{\cdot}}
+
+\newtheorem{thm}{Twierdzenie}
+\newtheorem{defn}{Definicja}
+\newtheorem{conv}{Konwencja}
+\newtheorem{rem}{Uwaga}
+\newtheorem{lem}{Lemat}
+\newtheorem{cor}{Wniosek}
+
+\floatname{algorithm}{Algorytm}
+
+
+
+\input{constants.tex}
+
+\title{Układ pomiarowy memrystorów CdIn\textsubscript{2}S\textsubscript{4}}
+\author{Karol Bednarz}
+% \date{Rok akademicki 2024--2025}
+\date{\today}
+
+\setlength{\emergencystretch}{3em}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\vspace{.25in}
+
+\section{Układ pomiarowy}
+
+Układ wymusza zadany przebieg napięcia na memrystorze przy prądach do ok.\ \SI{1,5}{A}
+i mierzy równocześnie napięcie i prąd próbki. Zastępuje SMU Keithley 2450, którego limit
+ok.\ \SI{1}{A} był osiągany w stanie LRS.
+
+Zdecydowaliśmy się zaprojektować własny układ zamiast korzystać z gotowego SMU,
+ponieważ daje on pełną kontrolę nad pomiarem, co w przypadku memrystorów ma kluczowe znaczenie:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Dowolny kształt wymuszenia:} sinus, trójkąt, impulsy, serie impulsów
+        lub przebiegi definiowane przez użytkownika zamiast schodkowego przemiatania DC typowego
+        dla SMU.
+  \item \textbf{Kontrola częstotliwości wymuszenia:} umożliwia badanie zależności pętli histerezy
+        od częstotliwości (zwężanie się pętli przy wzroście częstotliwości jest podstawową cechą
+        memrystora) oraz dynamiki przełączania.
+  \item \textbf{Kontrola częstotliwości próbkowania:} napięcie i prąd rejestrowane są równocześnie
+        i w sposób ciągły, co pozwala uchwycić szybkie stany przejściowe podczas przełączania
+        między stanami HRS i LRS.
+  \item \textbf{Prądy powyżej \SI{1}{A}:} pomiar w stanie LRS bez obcinania przez limit przyrządu.
+  \item \textbf{Dane do modelowania:} długie, gęsto próbkowane przebiegi \(v(t)\), \(i(t)\) nadają się
+        bezpośrednio do identyfikacji.
+  \item \textbf{Zastosowania neuromorficzne:} sekwencje impulsów programujących pozwalają badać
+        stopniową zmianę stanu (potencjacja i depresja).
+  \item \textbf{Rozbudowa:} układ można łatwo rozszerzyć, np.\ o oświetlenie próbki
+        zsynchronizowane z akwizycją, a pomiary przygotować pod dalsze eksperymenty.
+\end{itemize}
+
+\subsection{Badane próbki}
+
+Struktura SLG\,|\,Mo\,|\,CdIn\textsubscript{2}S\textsubscript{4}\,|\,AZO\,|\,Ni-Al,
+8 urządzeń na podłożu ze wspólnym kontaktem dolnym Mo, pad górny \SI{0,25}{mm^2}.
+Prąd: ok.\ \SI{100}{mA} (HRS) i ok.\ \SI{1}{A} (LRS). CdIn\textsubscript{2}S\textsubscript{4}
+jest absorberem, stąd planowane pomiary przy oświetleniu.
+
+\subsection{Schemat blokowy}
+
+\begin{figure}[H]
+\centering
+\input{figures/schemat_blokowy.tex}
+\caption{Schemat blokowy układu pomiarowego.}
+\label{fig:blok}
+\end{figure}
+
+\subsection{Stopień mocy (IC1)}
+\label{sec:ic1}
+
+OPA548 w konfiguracji nieodwracającej: dzielnik wejściowy 1:2
+(\SI{10}{k\ohm}\,/\,\SI{10}{k\ohm}) i wzmocnienie 2 dają \(G = 1\) przy impedancji wejściowej
+\SI{20}{k\ohm}. Ograniczenie prądu rezystorem \SI{32,7}{k\ohm} na pinie ILIM:
+\begin{equation}
+  I_{\mathrm{LIM}}\,[\mathrm{A}] = \frac{71\,250}{13\,750 + R\,[\Omega]} \approx 1{,}53.
+\end{equation}
+Bezpiecznik \SI{2}{A}, zasilanie \SI{\pm 15}{V}. Test bez obciążenia:
+wyjście \(= 0{,}9931 \cdot\) wejście \(-\ \SI{5,1}{mV}\) (\(R^2 = 0{,}9999995\)),
+zgodnie z tolerancją rezystorów 1\,\% i specyfikacją offsetu.
+
+\subsection{Pomiar napięcia (U1)}
+
+INA128 z \(G = 1\), podłączony różnicowo do osobnych linii SENSE; błąd wzmocnienia
+ok.\ 0,02\,\%. Wyjście przez \SI{100}{\ohm} na BNC.
+
+\subsection{Pomiar prądu (SW2)}
+
+Przełącznik SW2 (min.\ \SI{3}{A}) kieruje prąd z kontaktu Mo na jeden z dwóch torów:
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.4cm}
+                              >{\raggedright\arraybackslash}X
+                              >{\raggedright\arraybackslash}X}
+\toprule
+Cecha & Bocznik + INA128 (U2) & TIA na OPA548 (IC2) \\
+\midrule
+Element pomiarowy & \SI{0,1}{\ohm}, strona niska, \(G \approx 9{,}93\) & sprzężenie zwrotne \SI{1}{\ohm} \\
+Czułość zmierzona & \SI{0,999}{V/A} & \SI{-1,005}{V/A} \\
+Potencjał kontaktu Mo & \(+i \cdot \SI{0,1}{\ohm}\) & masa wirtualna \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+W trybie TIA całe wymuszenie odkłada się na próbce: przy \SI{5}{\ohm} i \SI{1}{V}
+\(v = \SI{0,989}{V}\) (TIA) wobec \SI{0,960}{V} (bocznik).
+
+\subsection{Obwód pomiarowy w trybie bocznikowym}
+
+Wszystkie pomiary z sekcji~\ref{sec:pomiary} wykonano w trybie bocznikowym (rys.~\ref{fig:obwod}).
+Stopień mocy wymusza napięcie na memrystorze połączonym szeregowo z bocznikiem
+\(R_\mathrm{sh} = \SI{0,1}{\ohm}\) do masy, więc ten sam prąd \(i\) płynie przez wzmacniacz,
+memrystor i bocznik. Rejestrowane są równocześnie dwa sygnały:
+\begin{itemize}[leftmargin=*]
+  \item napięcie na memrystorze \(v = v^{+} - v^{-}\) (kanał~1), mierzone osobnymi liniami SENSE,
+        dzięki czemu spadki na boczniku i przewodach prądowych nie wchodzą do \(v\);
+  \item napięcie bocznika wzmocnione \(10\times\) przez INA128 (kanał~2), co daje
+        transimpedancję \(v_\mathrm{sh}/i = 10 \cdot R_\mathrm{sh} = \SI{1}{V/A}\), czyli odczyt
+        prądu wprost w amperach.
+\end{itemize}
+
+Rezystancja wyjściowa wzmacniacza \(R_\mathrm{out}\) i bocznik są w szeregu z próbką, więc na memrystor
+trafia napięcie mniejsze od amplitudy zadanej \(V_\mathrm{set}\) o \(i\,(R_\mathrm{out} + R_\mathrm{sh})\).
+Przy \(V_\mathrm{set} = \SI{1,5}{V}\) i prądzie szczytowym ok.\ \SI{0,78}{A} na próbce jest
+\(|v| \le \SI{1,35}{V}\), co odpowiada \(R_\mathrm{out} + R_\mathrm{sh} \approx \SI{0,2}{\ohm}\).
+Dlatego wyniki podawane są względem zmierzonego \(v\), a \(V_\mathrm{set}\) służy tylko jako etykieta wymuszenia.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{circuitikz}
+    \draw (0,0) to[sV, l={\shortstack{wzmacniacz\\mocy\\\(V_\mathrm{set}\)}}] (0,5)
+          to[R, l={\(R_\mathrm{out}\)}, -*] (3,5)
+          to[memristor, l_={DUT}, v^>={\(v\)}, -*] (3,2.5)
+          to[R, l_={\(R_\mathrm{sh}=\SI{0,1}{\ohm}\)}, i>^={\(i\)}, -*] (3,0)
+          -- (0,0);
+    \draw (0,0) node[ground]{};
+    \draw (3,5) to[short, -o] (8,5) node[right]{\(v^{+}\)};
+    \draw (3,2.5) -- (4,2.5) node[circ]{} to[short, -o] (8,2.5) node[right]{\(v^{-}\)};
+    \draw[decorate, decoration={brace, amplitude=4pt}] (8.75,5.1) -- (8.75,2.4)
+          node[midway, right=5pt, align=left]{kanał\,1\\(napięcie)};
+    \node[inst amp, noinv input up, anchor=+] (ina) at (5,1.6) {\(\times10\)};
+    \draw (4,2.5) |- (ina.+);
+    \draw (3,0) -| (4.4,0) |- (ina.-);
+    \coordinate (X) at (8,0);
+    \draw (ina.out) to[short, -o] (ina.out -| X) node[right, align=left]{\(v_\mathrm{sh}\)\\[-2pt]\footnotesize kanał\,2 (\SI{1}{V/A})};
+  \end{circuitikz}
+  \caption{Obwód pomiarowy w trybie bocznikowym. Wzmacniacz mocy (rezystancja wyjściowa \(R_\mathrm{out}\))
+    wymusza napięcie na memrystorze (DUT) w szeregu z bocznikiem \SI{0,1}{\ohm}. Napięcie \(v\) mierzone
+    jest bezpośrednio na zaciskach próbki (kanał~1), a napięcie bocznika po wzmocnieniu \(10\times\) daje
+    odczyt prądu \(v_\mathrm{sh}\) z czułością \SI{1}{V/A} (kanał~2).}
+  \label{fig:obwod}
+\end{figure}
+
+\subsection{Akwizycja i konstrukcja}
+
+\begin{itemize}[leftmargin=*]
+  \item ADP3450: generator W1 steruje IC1, oscyloskop (14 bit, \SI{1}{M\ohm}) rejestruje
+        \(v\) i wybrany tor prądowy.
+  \item Kontakt dwiema igłami na mikromanipulatorach (pad górny i Mo); pomiar dwupunktowy,
+        więc \(v\) zawiera spadek na torze \(R_{\mathrm{tor}}\).
+  \item PCB \(160 \times \SI{99}{mm}\) (rys.~\ref{fig:plytka}): szerokie polygony prądowe, osobne ścieżki pomiarowe,
+        masa w gwiazdę.
+  \item Chłodzenie: OPA548 na radiatorach.
+\end{itemize}
+
+\begin{figure}[h]
+\centering
+\includegraphics[angle=90, width=0.8\linewidth]{board-project/board_photo.png}
+\caption{Zmontowana płytka PCB układu pomiarowego.}
+\label{fig:plytka}
+\end{figure}
+
+
+
+
+\section{Pomiary}
+\label{sec:pomiary}
+
+Sekcja opisuje kalibrację toru pomiarowego, zastosowane wymuszenia, sposób przetwarzania danych
+oraz uzyskane charakterystyki prądowo-napięciowe. Wszystkie nagrania pochodzą z jednego urządzenia
+(\texttt{mem0\_0}), a wszystkie wielkości i rysunki wyznaczono z danych skalibrowanych.
+
+\subsection{Kalibracja}
+\label{sec:kal}
+
+Test wzmacniacza bez obciążenia opisano w rozdz.~\ref{sec:ic1}. Następnie memrystor zastąpiono
+rezystorem \SI{5}{\ohm} i zadawano napięcia od \SI{-1}{V} do \SI{+1}{V} co \SI{0,1}{V} oraz
+\SI{\pm 2}{V}. Dla każdego kroku odczytano multimetrem napięcie na rezystorze \(v_\mathrm{dmm}\)
+(prąd odniesienia \(v_\mathrm{dmm}/\SI{5}{\ohm}\)) oraz odczyty płytki: napięcie \(\tilde v\) i prąd
+\(v_\mathrm{sh}\). Proste dopasowane metodą najmniejszych kwadratów do 23 punktów dają poprawki
+stosowane do każdego nagrania:
+\begin{align}
+  v &= 0{,}9837\,\tilde v - \SI{1,07}{mV}, \label{eq:kal-v}\\
+  i &= 1{,}0010\,\frac{v_\mathrm{sh}}{\SI{1}{V/A}} - \SI{0,083}{mA}. \label{eq:kal-i}
+\end{align}
+Płytka zawyża więc napięcie o 1,6\,\%, a tor prądowy ma transimpedancję \SI{0,999}{V/A},
+w granicach 0,1\,\% od nominalnej (tab.~\ref{tab:kal}, rys.~\ref{fig:kal}). Reszty napięcia
+mieszczą się w \SI{\pm 2}{mV} dla \(|v| \le \SI{1}{V}\) i sięgają \SIrange{-6}{-7}{mV} (ok.\ 0,35\,\%)
+przy \SI{\pm 1,9}{V}; reszty prądu nie przekraczają \SI{\pm 0,35}{mA} (poniżej 0,1\,\% zakresu).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Liniowa kalibracja toru pomiarowego (dopasowania z rys.~\ref{fig:kal}).}
+  \label{tab:kal}
+  \begin{tabular}{lccc}
+    \toprule
+    Wielkość & Wzmocnienie & Offset & Maks.\ reszta \\
+    \midrule
+    Wyjście wzmacniacza, bez obciążenia & 0,993 & \SI{-5,1}{mV} & -- \\
+    Napięcie \(v\) z \(\tilde v\) & 0,9837 & \SI{-1,07}{mV} & \SI{7}{mV} \\
+    Prąd \(i\) z \(v_\mathrm{sh}\) & \SI{1,0010}{A/V} & \SI{-0,083}{mA} & \SI{0,35}{mA} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\linewidth]{report/measurements/figures/calibration.png}
+  \caption{Kalibracja z rezystorem \SI{5}{\ohm} w miejscu memrystora. Lewo: napięcie z multimetru
+    względem odczytu \(\tilde v\). Prawo: prąd odniesienia \(v_\mathrm{dmm}/\SI{5}{\ohm}\) względem odczytu
+    bocznika \(v_\mathrm{sh}\). Dół: reszty dopasowań~\eqref{eq:kal-v} i~\eqref{eq:kal-i}.}
+  \label{fig:kal}
+\end{figure}
+
+\subsection{Protokół pomiarowy}
+
+Próbkę pobudzano przebiegami okresowymi: głównie sinusoidalnymi, a przy wybranych częstotliwościach
+trójkątnymi. Każde nagranie obejmuje 120 okresów po 1000 próbek (\(120\,000\) próbek), więc
+częstotliwość próbkowania skaluje się z częstotliwością wymuszenia: od \SI{500}{S/s} przy
+\SI{0,5}{Hz} do \SI{200}{kS/s} przy \SI{200}{Hz}, a czas nagrania od \SI{240}{s} do \SI{0,6}{s}.
+
+Wykonano 63 nagrania (50 sinusoidalnych, 13 trójkątnych) jednego dnia, w dwóch sesjach:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Sesja 1} (48 nagrań, ok.\ godzina): amplitudy \SIrange{1,0}{1,5}{V},
+        częstotliwość zwiększana od \SI{0,5}{Hz} do \SI{200}{Hz}.
+  \item \textbf{Sesja 2} (15 nagrań, ok.\ pół godziny, po 10-minutowej przerwie): seria amplitud
+        \SIrange{0,2}{0,9}{V} przy \SI{1}{Hz} oraz seria częstotliwości \SIrange{0,5}{10}{Hz}
+        przy \SI{0,5}{V}.
+\end{itemize}
+Część warunków powtórzono, aby sprawdzić powtarzalność (tab.~\ref{tab:siatka}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Zarejestrowane warunki wymuszenia (amplitudy zadane; indeks górny to liczba powtórzeń).
+    Każde nagranie obejmuje 120 okresów.}
+  \label{tab:siatka}
+  \begin{tabular}{llll}
+    \toprule
+    Przebieg & \(f\) [Hz] & Amplitudy zadane [V] & Nagrania \\
+    \midrule
+    sinus & 0,5 & 0,5; 1,0; 1,2; 1,5 & 4 \\
+    sinus & 1 & 0,2; 0,25; 0,3; 0,35; 0,4; 0,5; 0,6; 0,7; 0,9; 1,2; 1,25\(^{\times2}\); 1,5 & 13 \\
+    sinus & 2 & 0,5; 1,0; 1,25; 1,5 & 4 \\
+    sinus & 2,5 & 0,5 & 1 \\
+    sinus & 5; 10 & 0,5; 1,0; 1,25; 1,5 & 4 + 4 \\
+    sinus & 20 & 1,0\(^{\times2}\); 1,25\(^{\times2}\); 1,5\(^{\times3}\) & 7 \\
+    sinus & 30 & 1,0; 1,25; 1,5 & 3 \\
+    sinus & 50 & 1,0\(^{\times3}\); 1,25; 1,5 & 5 \\
+    sinus & 100 & 1,0; 1,25\(^{\times2}\); 1,5\(^{\times2}\) & 5 \\
+    trójkąt & 0,5 & 1,0 & 1 \\
+    trójkąt & 100 & 1,0\(^{\times2}\); 1,25\(^{\times3}\); 1,5\(^{\times4}\) & 9 \\
+    trójkąt & 200 & 1,0; 1,25; 1,5 & 3 \\
+    \midrule
+    \multicolumn{3}{l}{Razem} & 63 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Przetwarzanie danych}
+\label{sec:przetwarzanie}
+
+Surowe sygnały przelicza się na \(v\) i \(i\) wzorami~\eqref{eq:kal-v}--\eqref{eq:kal-i}, a każde
+nagranie dzieli na 120 okresów na podstawie znaczników czasu i częstotliwości wymuszenia.
+Dla każdego cyklu wyznacza się:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Pole pętli}
+        \begin{equation}
+          A = \left|\oint_{\text{cykl}} i\,\mathrm{d}v\right|,
+        \end{equation}
+        liczone metodą trapezów. \(A\) ma jednostkę wata i mierzy szerokość histerezy; znak
+        (kierunek obiegu) jest pomijany.
+  \item \textbf{Rezystancje przy małym napięciu} \(R_\mathrm{HRS}\) i \(R_\mathrm{LRS}\): prosta dopasowana
+        do \(i(v)\) dla \(|v| \le \SI{0,12}{V}\), osobno na zboczu narastającym i opadającym. Większa
+        odwrotność nachylenia to stan HRS, mniejsza to LRS; ich stosunek to współczynnik on/off.
+  \item \textbf{Ściśnięcie pętli} \(|i(v{=}0)|/i_\mathrm{max}\): prąd w przejściach \(v\) przez zero
+        względem prądu szczytowego (dla idealnego memrystora zero).
+  \item \textbf{Wykładnik przewodzenia}: nachylenie \(\log|i|\) względem \(\log|v|\) dla
+        \(\SI{0,05}{V} \le |v| \le \SI{0,5}{V}\), osobno dla każdej polaryzacji.
+\end{itemize}
+Pierwszy okres startuje ze stanu pozostawionego przez poprzednie nagranie i jest zwykle stanem
+przejściowym, dlatego wartości dla nagrania to mediany lub średnie z cykli 2--120.
+\emph{Okres uśredniony} to średnia \(v\) i \(i\) próbka po próbce z cykli 2--120; używa się go do
+porównań pętli.
+
+\subsection{Wyniki}
+\label{sec:wyniki}
+
+\paragraph{Zachowanie ogólne.}
+Rys.~\ref{fig:dashboard} pokazuje pełny obraz jednego nagrania (\SI{20}{Hz}, \SI{1,5}{V}).
+Wszystkie 63 nagrania wykazują ściśniętą pętlę histerezy, charakterystyczną dla memrystora:
+\begin{itemize}[leftmargin=*]
+  \item prąd przy \(v = 0\) wynosi 0,25\,\% prądu szczytowego (mediana) i poniżej 0,65\,\% w każdym nagraniu;
+  \item urządzenie jest niskoomowe: rezystancja przy małym napięciu \SIrange{2,2}{14}{\ohm},
+        prąd szczytowy do \SI{0,85}{A};
+  \item żadne nagranie nie osiągnęło ograniczenia prądu układu i żadne nie zawiera cyklu bez przewodzenia.
+\end{itemize}
+Mediany rezystancji wynoszą \(R_\mathrm{LRS} = \SI{3,2}{\ohm}\) (\SIrange{2,2}{4,7}{\ohm})
+i \(R_\mathrm{HRS} = \SI{5,0}{\ohm}\) (\SIrange{3,2}{13,7}{\ohm}), więc współczynnik on/off jest
+umiarkowany: 1,1--4,2, mediana 1,6. Przełączanie jest stopniowe; skok prądu może wystąpić tylko
+w pierwszym cyklu (na rys.~\ref{fig:dashboard} przy ok.\ \SI{+0,85}{V} i \SI{-0,9}{V}),
+a w kolejnych cyklach pętla zwęża się do gładkiego kształtu.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{report/measurements/figures/dashboard_20Hz_1V5.png}
+  \caption{Skalibrowane nagranie: sinus \SI{20}{Hz}, \SI{1,5}{V}, 120 cykli. Lewa kolumna: pętle
+    \(i\)--\(v\) kolorowane numerem cyklu z okresem uśrednionym (czarny), w skali półlogarytmicznej
+    i log--log. Środek: konduktancja lokalna w pierwszym i ostatnim cyklu, pole pętli oraz HRS/LRS
+    w kolejnych cyklach. Prawa kolumna: \(v(t)\), \(i(t)\), \(|v/i|(t)\) i wykryte skoki przełączania
+    (brak po pierwszym cyklu).}
+  \label{fig:dashboard}
+\end{figure}
+
+\paragraph{Zależność od amplitudy.}
+Rys.~\ref{fig:petle}(a,b) porównuje pętle okresu uśrednionego przy \SI{1}{Hz}:
+\begin{itemize}[leftmargin=*]
+  \item pole pętli rośnie stromo z amplitudą, od \SI{2,6e-4}{W} przy \SI{0,2}{V} do
+        \SI{1,5e-2}{W} przy \SI{0,9}{V}, w przybliżeniu jak \(A \propto V_\mathrm{set}^{2,7}\);
+  \item stany się rozdzielają: \(R_\mathrm{HRS}\) rośnie z \SI{6,2}{} do \SI{9,1}{\ohm},
+        \(R_\mathrm{LRS}\) spada z \SI{4,5}{} do \SI{3,7}{\ohm}, a on/off rośnie z 1,4 do 2,5;
+  \item przy \SIrange{1,2}{1,25}{V} on/off osiąga 4--4,2, a pętle stają się silnie nieliniowe:
+        prąd gwałtownie rośnie powyżej ok.\ \SI{0,5}{V} na gałęzi dodatniej i poniżej ok.\
+        \SI{-0,8}{V} na ujemnej;
+  \item pętle nie są symetryczne względem polaryzacji.
+\end{itemize}
+Rys.~\ref{fig:1hz} pokazuje całą serię \SI{1}{Hz} cykl po cyklu. Do \SI{0,5}{V} pole pętli
+i rezystancje stabilizują się po pierwszym cyklu (zmiany rzędu kilku procent w ciągu 120 cykli).
+Od \SI{0,6}{V} konduktancja w szczytach napięcia dryfuje i pojawiają się sporadyczne skoki
+(np.\ w cyklach ok.\ 40 i 100 przy \SI{0,9}{V}). Przy \SIrange{1,2}{1,5}{V} pierwsze 10--40 cykli
+to wyraźny stan przejściowy: pole pętli najpierw zanika, potem odbudowuje się, a \(R_\mathrm{HRS}\)
+maleje, zanim pętla się ustali.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{report/measurements/figures/loops.png}
+  \caption{Pętle \(i\)--\(v\) okresu uśrednionego (cykle 2--120). (a,b) Sinus \SI{1}{Hz} przy rosnącej
+    amplitudzie. (c) Sinus \SI{1,25}{V} przy częstotliwościach od \SI{1}{} do \SI{100}{Hz}.}
+  \label{fig:petle}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=0.8\textwidth]{report/measurements/figures/compare_1Hz.pdf}
+  \caption{Seria amplitud przy \SI{1}{Hz} (sinus), wiersz na każdą amplitudę od \SI{0,2}{} do
+    \SI{1,5}{V} (dwa powtórzenia przy \SI{1,25}{V}). Kolumny od lewej: pętle \(i\)--\(v\) wszystkich
+    120 cykli; pole pętli \(A\); konduktancja \(i/v\) w dodatnim (linia ciągła) i ujemnym (przerywana)
+    szczycie napięcia; \(R_\mathrm{HRS}\) i \(R_\mathrm{LRS}\) w kolejnych cyklach.}
+  \label{fig:1hz}
+\end{figure}
+
+\paragraph{Zależność od częstotliwości.}
+Rys.~\ref{fig:przeglad} podsumowuje wszystkie nagrania. Przy amplitudach \SIrange{1}{1,5}{V}
+wzrost częstotliwości:
+\begin{itemize}[leftmargin=*]
+  \item wygasza pamięć przy małym napięciu: on/off spada z 3--4 przy \SIrange{0,5}{2}{Hz} do ok.\ 1,1
+        przy \SIrange{50}{200}{Hz}, głównie przez spadek \(R_\mathrm{HRS}\) z ok.\ \SI{11}{} do \SI{4}{\ohm};
+  \item nie zmniejsza pola pętli, które rośnie z ok.\ \SI{0,03}{W} przy \SIrange{0,5}{1}{Hz} do
+        \SIrange{0,07}{0,1}{W} przy \SIrange{20}{100}{Hz}; powyżej \SI{5}{Hz} pętle mają niemal
+        ten sam kształt z wyraźnym kolanem przy ok.\ \SI{0,55}{V}
+        na narastającej gałęzi dodatniej (rys.~\ref{fig:petle}(c));
+  \item przy \SI{200}{Hz} (trójkąt) pole pętli ponownie maleje.
+\end{itemize}
+Przy \SI{100}{Hz} wymuszenie trójkątne daje pola zbliżone do sinusoidalnego przy \SI{1,25}{} i
+\SI{1,5}{V}, a mniejsze przy \SI{1}{V}.
+
+Przy \SI{0,5}{V} zachowanie odpowiada podręcznikowemu memrystorowi, którego stan nie nadąża za
+szybkim wymuszeniem: pole pętli osiąga maksimum przy \SIrange{2}{2,5}{Hz} (\SI{6e-3}{W})
+i maleje w stronę \SI{10}{Hz}.
+
+Przy dużych amplitudach histereza obserwowana przy wysokich częstotliwościach nie wynika więc ze
+zmiany stanu przy małym napięciu, lecz powstaje przy dużym napięciu, co wskazuje na drugi, szybszy
+mechanizm, np.\ grzanie Joule'a obszaru przewodzącego.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{report/measurements/figures/overview.png}
+  \caption{Podsumowanie 63 skalibrowanych nagrań. Góra: średnie pole pętli (cykle 2+) względem
+    częstotliwości i amplitudy oraz stosunek pola pierwszego cyklu do pola ustalonego. Dół: HRS/LRS
+    względem amplitudy, on/off względem częstotliwości oraz HRS/LRS w kolejności nagrań (szary:
+    amplituda zadana). Pełne znaczniki i linie ciągłe: sinus; puste i przerywane: trójkąt.}
+  \label{fig:przeglad}
+\end{figure}
+
+\paragraph{Stany przejściowe i stabilność.}
+Pierwszy cykl zwykle różni się od pętli ustalonej: stosunek jego pola do średniego pola ostatnich
+dziesięciu cykli wynosi 0,09--8,9 (mediana 0,74). Rys.~\ref{fig:stabilnosc} pokazuje trzy typowe
+przypadki: przy \SI{0,5}{V} pętla jest stabilna od drugiego cyklu; przy \SI{1,5}{V} i \SI{1}{Hz}
+ustalenie trwa ok.\ 60 cykli (\(R_\mathrm{HRS}\) spada z ok.\ \SI{15}{} do \SI{7}{\ohm}, a pole pętli
+niemal znika w okolicy cyklu 8, co wskazuje na zmianę kierunku obiegu); przy \SI{20}{Hz} pole pętli
+powoli maleje przez wszystkie 120 cykli.
+
+Urządzenie dryfuje także w trakcie sesji (rys.~\ref{fig:przeglad}, prawy dolny panel):
+\(R_\mathrm{HRS}\) wynosiło \SIrange{10}{14}{\ohm} w pierwszych nagraniach przy \SIrange{0,5}{1}{Hz},
+spadło do \SIrange{4}{5}{\ohm} przy wyższych częstotliwościach i wróciło do \SIrange{5}{9}{\ohm}
+w drugiej sesji, a \(R_\mathrm{LRS}\) pozostawało w zakresie \SIrange{2,2}{4,7}{\ohm}.
+Powtórzenia w identycznych warunkach zgadzają się kształtem pętli, ale różnią polem o ok.\ 10\,\%
+(np.\ \SI{0,033}{} i \SI{0,030}{W} dla \SI{1,25}{V}, \SI{1}{Hz}). Część zmienności wynika więc
+z historii urządzenia, a nie tylko z wymuszenia.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{report/measurements/figures/stability.png}
+  \caption{Zmiany cykl po cyklu w trzech skalibrowanych nagraniach. (a) Pole pętli.
+    (b) Rezystancje przy małym napięciu (ciągła: HRS, przerywana: LRS).}
+  \label{fig:stabilnosc}
+\end{figure}
+
+\paragraph{Mechanizm przewodzenia.}
+Na osiach logarytmicznych (rys.~\ref{fig:przewodzenie}) obie gałęzie przy małym napięciu mają
+nachylenie bliskie jedności, czyli przewodzenie jest niemal omowe: mediana wykładnika dla
+\(\SI{0,05}{V} \le |v| \le \SI{0,5}{V}\) wynosi 1,09 dla dodatniej i 1,16 dla ujemnej polaryzacji
+(zakres 0,99--1,59). Przy wyższym napięciu gałąź stanu HRS stromieje do nachylenia ok.\ 2.
+
+Ponieważ jako możliwy mechanizm sugerowano barierę Schottky'ego na kontakcie metal--tlenek,
+każdą gałąź dopasowano trzema prawami: emisją termoelektronową (\(\ln i \propto v\)), obniżeniem
+bariery Schottky'ego (\(\ln i \propto \sqrt{v}\)) i prawem potęgowym (\(i \propto v^{k}\)):
+\begin{itemize}[leftmargin=*]
+  \item prawo potęgowe pasuje najlepiej w 189 z 252 gałęzi (mediana \(k \approx 1{,}2\)),
+        prawo Schottky'ego w 57, a dioda w 6;
+  \item interpretacja diodowa wymagałaby współczynników idealności 7--19 zamiast 1--2;
+  \item współczynnik prostowania \(|i(+\SI{0,15}{V})|/|i(-\SI{0,15}{V})|\) nie jest stałą cechą
+        urządzenia: jest poniżej jedności przy rosnącym \(|v|\) (mediana 0,53) i powyżej przy
+        malejącym (mediana 1,27).
+\end{itemize}
+Statyczny kontakt prostujący dawałby taką samą asymetrię na obu zboczach. Dane nie wskazują więc
+na dominującą statyczną barierę Schottky'ego; jeśli bariera istnieje, jej wysokość lub szerokość
+jest modulowana przez stan memrystora.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\linewidth]{report/measurements/figures/conduction.png}
+  \caption{Pętle okresu uśrednionego przy \SI{1}{Hz} w skali log--log dla (a) dodatniego i (b) ujemnego
+    napięcia. Przerywana: nachylenie 1 (omowe); kropkowana: nachylenie 2.}
+  \label{fig:przewodzenie}
+\end{figure}
+
+\subsection{Podsumowanie}
+
+\begin{itemize}[leftmargin=*]
+  \item Wszystkie 63 nagrania (po 120 okresów, \SIrange{0,5}{200}{Hz}, \SIrange{0,2}{1,5}{V})
+        wykazują ściśnięte pętle histerezy.
+  \item Urządzenie jest niskoomowe (\SIrange{2}{14}{\ohm}), przełącza się stopniowo,
+        a współczynnik on/off wynosi 1,1--4,2.
+  \item Większa amplituda poszerza pętlę i rozdziela stany; większa częstotliwość wygasza pamięć
+        przy małym napięciu, a histereza przy dużym napięciu utrzymuje się do \SI{100}{Hz}.
+  \item Występują stany przejściowe w pierwszym cyklu, powolne ustalanie przy dużych amplitudach
+        i dryf w trakcie sesji; tę zależność od historii trzeba uwzględnić przy porównaniu z modelami.
+\end{itemize}
+
+
+\section{Modelowanie kompaktowe memrystora}
+\label{sec:model}
+
+\subsection{Motywacja}
+
+Mechanizm przełączania rezystywnego w strukturze SLG\,|\,Mo\,|\,CdIn\textsubscript{2}S\textsubscript{4}\,|\,AZO\,|\,Ni-Al
+nie jest ustalony. W grę wchodzi kilka mechanizmów, które nie wykluczają się wzajemnie: dryf defektów
+jonowych (np.\ wakansji siarki), ładowanie i rozładowanie pułapek, modulacja bariery na jednym
+z interfejsów oraz grzanie Joule'a obszaru przewodzącego. Pomiary z sekcji~\ref{sec:pomiary} nie
+wskazują jednoznacznie żadnego z nich: przewodzenie jest bliskie omowemu, statyczna bariera
+Schottky'ego nie opisuje danych, a histereza zależy zarówno od amplitudy, jak i od częstotliwości.
+
+Do projektowania układów potrzebny jest jednak model: równanie prądu jako funkcji napięcia i stanu
+wewnętrznego oraz równanie ewolucji tego stanu. Bez niego nie da się symulować obwodu z memrystorem
+ani oszacować rezystancji szeregowej i rezystancji przy małym napięciu, napięć przełączania, stałych
+czasowych przełączania i relaksacji (wyznaczających użyteczny zakres częstotliwości) oraz mocy
+wydzielanej i wynikającego z niej samonagrzewania.
+
+Przyjęto więc podejście \emph{fenomenologiczne}: do skalibrowanych pomiarów dopasowano kilka modeli
+kompaktowych z literatury, opartych na różnych obrazach fizycznych, i porównano je pod względem
+odwzorowania prądu i histerezy, niezawodności numerycznej dopasowania oraz tego, które parametry są
+rzeczywiście wyznaczone przez dane. Dobre dopasowanie nie dowodzi poprawności mechanizmu, ale daje
+zweryfikowany opis wejście--wyjście urządzenia z wartościami parametrów, użyteczny w symulacji
+obwodów w zmierzonym zakresie warunków.
+
+\subsection{Modele kandydujące}
+
+Wszystkie modele mają strukturę systemu memrystywnego:
+\begin{equation}
+  i = g(v, \mathbf{x}, T), \qquad \frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = f(v, \mathbf{x}, T),
+  \label{eq:memsys}
+\end{equation}
+gdzie \(v\) to zmierzone napięcie na memrystorze (wejście modelu), \(i\) to prąd modelu, \(\mathbf{x}\) to
+wewnętrzny stan pamięci, a \(T\) to temperatura.
+
+Grzanie Joule'a opisuje dwuwęzłowa sieć cieplna, stosowana we wszystkich modelach poza Stanford
+(własny pojedynczy węzeł) i JART (wbudowana temperatura filamentu). Pierwszy węzeł to aktywna warstwa
+o temperaturze \(T_\mathrm{f}\), nagrzewająca się w ciągu jednego okresu, drugi to podłoże
+o temperaturze \(T_\mathrm{s}\), dryfujące powoli między okresami i nagraniami:
+\begin{align}
+  C_\mathrm{f} \frac{\mathrm{d}T_\mathrm{f}}{\mathrm{d}t} &= v\,i - \frac{T_\mathrm{f} - T_\mathrm{s}}{R_\mathrm{fs}}, &
+  C_\mathrm{s} \frac{\mathrm{d}T_\mathrm{s}}{\mathrm{d}t} &= \frac{T_\mathrm{f} - T_\mathrm{s}}{R_\mathrm{fs}} - \frac{T_\mathrm{s} - T_0}{R_\mathrm{sa}},
+  \label{eq:termika}
+\end{align}
+przy \(T_0 = \SI{298}{K}\). Temperatura wpływa na dynamikę stanu i (o ile występuje) na prąd przez
+czynniki Arrheniusa
+\begin{equation}
+  a_E(T) = \exp\!\left[-\frac{E}{k_\mathrm{B}}\left(\frac{1}{T}-\frac{1}{T_0}\right)\right], \qquad a_E(T_0)=1.
+\end{equation}
+Główne cechy modeli zestawiono w tab.~\ref{tab:modele}.
+
+\paragraph{Memdioda (typu Mirandy).}
+Przewodzenie przez diodowe przewężenie~\cite{miranda2015}, którego siłę ustala zmienna pamięci
+\(\lambda\in[0,1]\), z rezystancją szeregową \(R_\mathrm{s}\) i równoległą upływnością \(G_\mathrm{p}\):
+\begin{equation}
+  i = I_0(\lambda,T)\,\sinh\!\big[\alpha\,(v - i R_\mathrm{s})\big] + G_\mathrm{p} v, \qquad
+  I_0 = \big[I_\mathrm{off} + (I_\mathrm{on}-I_\mathrm{off})\lambda\big]\,a_{E_\mathrm{a,I}}(T_\mathrm{f}).
+  \label{eq:memdioda-i}
+\end{equation}
+Pamięć \(\lambda\) rośnie (SET) i maleje (RESET) z szybkościami zależnymi wykładniczo od napięcia
+oraz relaksuje do wartości równowagowej \(\lambda_\mathrm{eq}\), co czyni ją ulotną:
+\begin{equation}
+  \frac{\mathrm{d}\lambda}{\mathrm{d}t} = \frac{1-\lambda}{\tau_\mathrm{S}} - \frac{\lambda}{\tau_\mathrm{R}}
+     - \frac{\lambda-\lambda_\mathrm{eq}}{\tau_\mathrm{rel}}, \quad
+  \tau_\mathrm{S} = \frac{\tau_\mathrm{S0}\, e^{-\eta_\mathrm{S} (v - V_\mathrm{S})}}{a_{E_\mathrm{a,ion}}}, \quad
+  \tau_\mathrm{R} = \frac{\tau_\mathrm{R0}\, e^{\eta_\mathrm{R} \lambda^{\gamma} (v - V_\mathrm{R})}}{a_{E_\mathrm{a,ion}}}, \quad
+  \tau_\mathrm{rel} = \frac{\tau_\mathrm{rel0}}{a_{E_\mathrm{a,ion}}}.
+\end{equation}
+Ze względu na \(R_\mathrm{s}\) równanie~\eqref{eq:memdioda-i} jest uwikłane w \(i\), więc model
+rozwiązywany jest jako układ różniczkowo-algebraiczny (rozdz.~\ref{sec:procedura}).
+
+\paragraph{Yakopcic.}
+Ogólny model fenomenologiczny z prądem typu \(\sinh\), osobnymi amplitudami dla obu polaryzacji,
+progami \(V_\mathrm{p}\) i \(V_\mathrm{n}\) oraz funkcjami okna spowalniającymi stan \(x\in[0,1]\) przy
+granicach~\cite{yakopcic2011}:
+\begin{equation}
+  i = a_{1,2}\, x\, \sinh(b v)\; a_{E_\mathrm{a,I}}(T_\mathrm{f}), \qquad
+  \frac{\mathrm{d}x}{\mathrm{d}t} = g(v)\, f(x, v)\, a_{E_\mathrm{a,ion}}(T_\mathrm{f}) - \frac{x - x_\mathrm{eq}}{\tau_\mathrm{rel}},
+\end{equation}
+\begin{equation}
+  g(v) = \begin{cases} A_\mathrm{p}\,(e^{v} - e^{V_\mathrm{p}}), & v > V_\mathrm{p},\\
+                       -A_\mathrm{n}\,(e^{-v} - e^{V_\mathrm{n}}), & v < -V_\mathrm{n},\\
+                       0, & \text{w pozostałych przypadkach}, \end{cases}
+\end{equation}
+gdzie \(f(x,v)\) to wykładnicze okno z oryginalnej pracy (parametry \(x_\mathrm{p}\), \(x_\mathrm{n}\),
+\(\alpha_\mathrm{p}\), \(\alpha_\mathrm{n}\)). Czynniki temperaturowe i człon relaksacji to nasze
+rozszerzenia; dla \(E_\mathrm{a}=0\) i \(\tau_\mathrm{rel}\to\infty\) otrzymuje się model oryginalny.
+
+\paragraph{Stanford--PKU.}
+Model filamentu przewodzącego, w którym stanem jest szczelina tunelowa \(g\) między końcem filamentu
+a elektrodą~\cite{dimarco2022}:
+\begin{align}
+  i &= I_0\, e^{-g/g_0} \sinh(v/V_0), \\
+  \frac{\mathrm{d}g}{\mathrm{d}t} &= -v_0 \left[ e^{-E_\mathrm{ag}/k_\mathrm{B}T}\, e^{\gamma a_0 v/(\ell k_\mathrm{B} T)}
+     - e^{-E_\mathrm{ar}/k_\mathrm{B}T}\, e^{-\gamma a_0 v/(\ell k_\mathrm{B} T)} \right], \qquad
+  \gamma = \gamma_0 - \beta (g/g_\beta)^3, \\
+  \frac{\mathrm{d}T}{\mathrm{d}t} &= \frac{v\,i}{C_\mathrm{th}} - \frac{T-T_0}{\tau_\mathrm{th}},
+\end{align}
+z \(g\) ograniczonym do \([g_\mathrm{min}, g_\mathrm{max}]\).
+
+\paragraph{Ogólny system memrystywny (Generic).}
+Najprostszy model w zestawie, traktowany jako odniesienie. Konduktancja jest liniową mieszanką dwóch
+konduktancji, a stan napędza \(\sinh\) napięcia z liniowym oknem:
+\begin{equation}
+  i = \big[G_\mathrm{off} + (G_\mathrm{on}-G_\mathrm{off})x\big]\, a_{E_\mathrm{a,I}}(T_\mathrm{f})\, v, \qquad
+  \frac{\mathrm{d}x}{\mathrm{d}t} = k\sinh\!\left(\frac{v}{V_k}\right) w(x)\, a_{E_\mathrm{a,ion}}(T_\mathrm{f})
+    - \frac{x - x_\mathrm{eq}}{\tau_\mathrm{rel}},
+\end{equation}
+gdzie \(w(x) = 1-x\) dla dodatniego i \(w(x) = x\) dla ujemnego wymuszenia.
+
+\paragraph{GMMS (uogólniony przełącznik metastabilny).}
+Urządzenie to duża liczba przełączników bistabilnych, z których ułamek \(X\) jest w stanie ON,
+połączonych równolegle z diodą Schottky'ego~\cite{molter2016}:
+\begin{align}
+  i &= \varphi\, v \left[\frac{X}{R_\mathrm{on}} + \frac{1-X}{R_\mathrm{off}}\right]
+     + (1-\varphi) \left[\alpha_\mathrm{f} (e^{\beta_\mathrm{f} v} - 1) - \alpha_\mathrm{r} (e^{-\beta_\mathrm{r} v} - 1)\right], \\
+  \frac{\mathrm{d}X}{\mathrm{d}t} &= \frac{a_{E_\mathrm{a,ion}}(T_\mathrm{f})}{\tau}
+     \Big[(1-X)\,P_\mathrm{A}(v) - X\,P_\mathrm{B}(v)\Big], \\
+  P_\mathrm{A}(v) &= \frac{1}{1 + e^{-q(v-V_\mathrm{on})/k_\mathrm{B}T_\mathrm{f}}}, \qquad
+  P_\mathrm{B}(v) = 1 - \frac{1}{1 + e^{-q(v+V_\mathrm{off})/k_\mathrm{B}T_\mathrm{f}}}.
+\end{align}
+Stosujemy deterministyczną postać średniopolową i odejmujemy offsety diod, aby pętla pozostała
+ściśnięta w \(v=0\).
+
+\paragraph{JART VCM v1b.}
+Fizyczny model komórki typu VCM~\cite{bengel2020}. Stanem jest koncentracja wakansji tlenowych \(N\)
+w dysku przy elektrodzie aktywnej. Napięcie dzieli się między kontakt Schottky'ego (lub tunelowy)
+o napięciu \(V_\mathrm{s}\) oraz rezystancje dysku, korka i szeregową:
+\begin{equation}
+  v = V_\mathrm{s} + \big[R_\mathrm{disc}(N) + R_\mathrm{plug} + R_\mathrm{ser}(i)\big]\, i, \qquad i = I_\mathrm{Sch}(V_\mathrm{s}, N, T).
+\end{equation}
+Szybkość zmian \(N\) wynika z przeskoków jonów aktywowanych polem i temperaturą, a temperatura
+filamentu z rezystancji i pojemności cieplnej. Ponieważ polaryzacja naszego urządzenia względem
+konwencji JART (SET przy ujemnym napięciu) nie jest znana, model dopasowano dwukrotnie: w postaci
+opublikowanej (JART1b) i z odwróconym napięciem (JART1b\_flipped).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Modele kandydujące. „Param.'' to liczba parametrów modelu łącznie z siecią cieplną;
+    każde nagranie ma dodatkowo jeden dopasowywany stan początkowy (rozdz.~\ref{sec:procedura}).}
+  \label{tab:modele}
+  \small
+  \begin{tabular}{lllcl}
+    \toprule
+    Model & Obraz fizyczny & Stan & Param. & Rozwiązywany jako \\
+    \midrule
+    Memdioda & przewężenie diodowe, szeregowe \(R_\mathrm{s}\) & \(\lambda\), \(T_\mathrm{f}\), \(T_\mathrm{s}\) & 20 & DAE (indeks 1) \\
+    Yakopcic & fenomenologiczny, progi & \(x\), \(T_\mathrm{f}\), \(T_\mathrm{s}\) & 19 & ODE \\
+    Stanford--PKU & szczelina tunelowa filamentu & \(g\), \(T\) & 10 & ODE \\
+    Generic & liniowa mieszanka konduktancji & \(x\), \(T_\mathrm{f}\), \(T_\mathrm{s}\) & 12 & ODE \\
+    GMMS & przełączniki metastabilne + dioda & \(X\), \(T_\mathrm{f}\), \(T_\mathrm{s}\) & 15 & ODE \\
+    JART1b (flipped) & dysk wakansji + kontakt Schottky'ego & \(N\), \(T\) & 12 & DAE (indeks 1) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Procedura dopasowania}
+\label{sec:procedura}
+
+\paragraph{Dane.}
+Modele dopasowano do skalibrowanych \(v\) i \(i\) (rozdz.~\ref{sec:kal}). Zmierzone \(v(t)\), interpolowane
+liniowo między próbkami, jest wejściem symulacji, a prąd modelu \(\hat\imath(t)\) porównuje się ze
+zmierzonym \(i(t)\). Ponieważ \(v\) mierzone jest na zaciskach próbki, bocznik i \(R_\mathrm{out}\)
+(rozdz.~\ref{sec:ic1}) leżą poza modelowanym napięciem; rezystancje szeregowe wewnątrz urządzenia
+(elektrody Mo i AZO, kontakty) są częścią modelu, np.\ \(R_\mathrm{s}\) memdiody. Do dopasowań nagrania
+zdziesiątkowano z 1000 do 100 próbek na okres.
+
+\paragraph{Symulacja numeryczna.}
+Równania są sztywne (stałe czasowe cieplne i przełączania różnią się o kilka rzędów wielkości),
+dlatego całkuje się je metodą Rosenbrocka Rodas5P (Julia, DifferentialEquations.jl). Prąd memdiody
+\eqref{eq:memdioda-i} i podział napięcia w JART są uwikłane, więc zamiast rozwiązywać je iteracyjnie
+w każdym kroku, prąd \(i\) (memdioda) lub napięcie kontaktu \(V_\mathrm{s}\) (JART) dodaje się jako stan
+algebraiczny. Układ rozwiązuje się wtedy jako półjawny układ DAE o indeksie 1 z osobliwą macierzą mas,
+\begin{equation}
+  M\,\frac{\mathrm{d}\mathbf{u}}{\mathrm{d}t} = F(\mathbf{u}, t), \qquad
+  M = \mathrm{diag}(1, \dots, 1, 0),
+\end{equation}
+którego ostatni wiersz to uwikłane równanie prądu, np.\ \(0 = i - I_0\sinh[\alpha(v-iR_\mathrm{s})] - G_\mathrm{p} v\).
+
+W trakcie optymalizacji stosuje się stały krok równy połowie okresu próbkowania, co czyni funkcję
+straty gładką i deterministyczną (wymaga tego etap gradientowy). Po każdym dopasowaniu rozwiązanie
+przelicza się z krokiem adaptacyjnym (tolerancja względna \(10^{-7}\)); dopasowanie uznaje się za
+\emph{wiarygodne} tylko wtedy, gdy oba rozwiązania różnią się o mniej niż 1\,\% rms. Ta kontrola
+okazała się kluczowa (rozdz.~\ref{sec:model-wyniki}).
+
+\paragraph{Parametry.}
+Każdy parametr szukany jest w fizycznie sensownych granicach: parametry skali (rezystancje, prądy,
+stałe czasowe, pojemności cieplne) w skali logarytmicznej, a progi, energie aktywacji i ułamki
+w skali liniowej. Wszystkie parametry odwzorowano na przedział jednostkowy, więc optymalizator pracuje
+na hipersześcianie jednostkowym. Stan początkowy urządzenia zależy od jego historii (dryf opisany
+w rozdz.~\ref{sec:wyniki}), dlatego każde nagranie ma własny dopasowywany stan początkowy \(s\in[0,1]\),
+a parametry modelu są wspólne dla wszystkich nagrań w danym dopasowaniu.
+
+\paragraph{Funkcja straty.}
+Dla zbioru \(F\) nagrań
+\begin{equation}
+  \mathcal{L} = \frac{1}{F}\sum_{f=1}^{F}\left[
+    \frac{1}{N_f}\sum_{k}\min\!\left(\frac{(\hat\imath_k - i_k)^2}{\mathrm{rms}(i)^2},\,10\right)
+    + w\,\frac{1}{C_f}\sum_{c}\min\!\left(\frac{(\hat A_c - A_c)^2}{\overline{A}^{\,2}},\,10\right)
+  \right],
+  \label{eq:strata}
+\end{equation}
+gdzie pierwszy człon to kwadrat błędu prądu znormalizowany przez wartość skuteczną zmierzonego prądu
+(nagrania o różnych amplitudach ważą tyle samo), a drugi porównuje pole pętli modelu \(\hat A_c\)
+i zmierzone \(A_c\) w każdym ocenianym cyklu, co zapobiega dopasowaniom dobrze oddającym prąd, ale
+spłaszczającym histerezę (\(w=1\)). Symulacja przerwana w trakcie otrzymuje karę 10 za każdą
+nieosiągniętą próbkę, dzięki czemu częściowo udane zestawy parametrów są nadal szeregowane,
+a optymalizator widzi gradient w stronę obszarów stabilnych.
+
+\paragraph{Optymalizacja.}
+Powierzchnia straty jest wielomodalna, więc przeszukiwanie globalne poprzedza lokalne doprecyzowanie:
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Przeszukiwanie globalne:} adaptacyjna ewolucja różnicowa z BlackBoxOptim
+        (\texttt{adaptive\_\allowbreak de\_\allowbreak rand\_\allowbreak 1\_\allowbreak bin\_\allowbreak radiuslimited}), startująca z parametrów
+        literaturowych. W ostatnim etapie trzy przebiegi z różnymi ziarnami losowymi łączono
+        szeregowo: każdy startuje z najlepszego dotychczasowego punktu, a ostatni jest najdłuższy.
+  \item \textbf{Doprecyzowanie lokalne:} L-BFGS z ograniczeniami (Optim.jl, \texttt{Fminbox})
+        z gradientami z różnic skończonych, startujący z najlepszego punktu przeszukiwania globalnego;
+        wynik zachowuje się tylko wtedy, gdy obniża stratę.
+\end{enumerate}
+Każde dopasowanie działa na jednym wątku, dziesięć równolegle.
+
+\paragraph{Strategie dopasowania.}
+Zastosowano trzy uzupełniające się strategie (tab.~\ref{tab:strategie}):
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Pojedyncze nagranie, 120 cykli:} dopasowanie do pierwszych 20 cykli i walidacja na
+        wszystkich 120. Sprawdza, czy model przewiduje powolną ewolucję urządzenia.
+  \item \textbf{Pojedyncze nagranie, okres uśredniony:} okres uśredniony (rozdz.~\ref{sec:przetwarzanie})
+        powtórzony sześciokrotnie; pięć pierwszych powtórzeń doprowadza model do stanu ustalonego,
+        a oceniane jest tylko szóste. Sprawdza odwzorowanie pętli ustalonej bez szumu i dryfu.
+  \item \textbf{Wspólne parametry dla zbiorów nagrań:} jeden zestaw parametrów dopasowany
+        jednocześnie do okresów uśrednionych 7--10 nagrań. Siedem zbiorów to nagrania wykonane po sobie,
+        dziesięć to losowe wybory spośród 63. Sprawdza, czy jeden zestaw opisuje urządzenie w zakresie
+        amplitud i częstotliwości oraz czy parametry są identyfikowalne.
+\end{itemize}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Strategie dopasowania; wszędzie \(w=1\) w~\eqref{eq:strata}, czasy na jedno dopasowanie.}
+  \label{tab:strategie}
+  \small
+  \begin{tabular}{lcccc}
+    \toprule
+    Strategia & Dopasowania & Oceniane dane & Przeszuk.\ globalne & L-BFGS \\
+    \midrule
+    Nagranie, 120 cykli & \(63\times7\) & cykle 1--20 (walidacja na 120) & \SI{6}{min} & \SI{2}{min} \\
+    Nagranie, okres uśredniony & \(63\times7\) & 6.\ powtórzenie okresu uśr. & \SI{3}{min} & \SI{1}{min} \\
+    Wspólne, zbiory nagrań & \(17\times7\) & okresy uśr.\ 7--10 nagrań & \SI{10}{} + \SI{10}{} + \SI{30}{min} & \SI{5}{min} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Wyniki}
+\label{sec:model-wyniki}
+
+\paragraph{Niezawodność numeryczna.}
+Liczbę wiarygodnych dopasowań podaje tab.~\ref{tab:model-wyniki}. Memdioda, Yakopcic, GMMS i Generic
+całkują się niezawodnie (rozwiązania ze stałym i adaptacyjnym krokiem zgadzają się zwykle do
+\(10^{-6}\)--\(10^{-5}\)). W modelu Stanford wiarygodnych jest tylko 18 z 63 dopasowań 120-cyklowych:
+optymalizator często znajdował parametry, których pozorna jakość była artefaktem stałego kroku.
+W JART 11 (JART1b) i 16 (JART1b\_flipped) dopasowań 120-cyklowych zawiodło całkowicie, a wiarygodnych
+jest od połowy do dwóch trzecich. Szczegółowe fizycznie modele JART i Stanford opracowano dla
+nanometrowych filamentów tlenkowych; dopasowane do milimetrowego urządzenia CdIn\textsubscript{2}S\textsubscript{4}
+z prądami do \SI{0,85}{A} trafiają w numerycznie sztywne obszary przestrzeni parametrów.
+Dalej używane są tylko dopasowania wiarygodne.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Jakość dopasowania modeli (mediany z dopasowań wiarygodnych). NRMSE: błąd skuteczny prądu
+    względem wartości skutecznej zmierzonego prądu; \(\varepsilon_A\): względny błąd skuteczny pola pętli.
+    Wartości dla pojedynczych nagrań to mediany z 63 nagrań; „najl.'' to liczba nagrań, na których
+    model ma najmniejszą stratę wśród dopasowań wiarygodnych. Zbiory wspólne: końcowa strata dla zbiorów
+    kolejnych (kol.) i losowych (los.), w nawiasie liczba dopasowań wiarygodnych.}
+  \label{tab:model-wyniki}
+  \small
+  \begin{tabular}{l ccc ccc cc}
+    \toprule
+    & \multicolumn{3}{c}{Nagranie, 120 cykli} & \multicolumn{3}{c}{Nagranie, okres uśr.}
+    & \multicolumn{2}{c}{Zbiory: strata (wiaryg.)} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-9}
+    Model & wiaryg. & NRMSE & \(\varepsilon_A\) & wiaryg. & NRMSE & najl. & kol.\ (z 7) & los.\ (z 10) \\
+    \midrule
+    Memdioda        & 61 & 0,074 & 0,11 & 59 & \textbf{0,037} & \textbf{38} & \textbf{0,021} (7) & \textbf{0,055} (9) \\
+    Yakopcic        & 61 & 0,082 & 0,13 & 61 & 0,044 & 14 & 0,033 (4) & 0,076 (2) \\
+    GMMS            & 57 & 0,096 & 0,07 & 63 & 0,063 & 4  & 0,046 (5) & 0,121 (0) \\
+    Generic         & 61 & 0,125 & 0,19 & 58 & 0,053 & 4  & 0,081 (6) & 0,132 (9) \\
+    JART1b          & 41 & 0,107 & 0,09 & 42 & 0,090 & 2  & 0,042 (3) & 0,122 (0) \\
+    JART1b\_flipped & 32 & 0,069 & 0,09 & 34 & 0,059 & 1  & 0,046 (1) & 0,128 (0) \\
+    Stanford        & 18 & 0,201 & 0,17 & 55 & 0,095 & 0  & 0,076 (3) & 0,099 (0) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Pętle ustalone.}
+Dopasowany do okresu uśrednionego pojedynczego nagrania, każdy model dobrze odtwarza pętlę: mediana
+błędu pola wynosi 0,1--0,3\,\% (rys.~\ref{fig:bledy}). Modele różnicuje błąd prądu: najdokładniejsza
+jest memdioda (mediana NRMSE 0,037, najmniejsza strata na 38 z 63 nagrań), dalej Yakopcic (0,044).
+Rys.~\ref{fig:przyklady} porównuje zmierzone pętle w trzech warunkach z trzema najbardziej
+niezawodnymi modelami. Przy małej amplitudzie wszystkie są praktycznie nieodróżnialne od danych;
+przy dużej różnice dotyczą gwałtownego wzrostu prądu na gałęzi dodatniej przy
+\SIrange{0,5}{0,7}{V}, który najsilniej rozróżnia modele.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{report/fitting/figures/fit_examples.pdf}
+  \caption{Zmierzony okres uśredniony (czarny) i pętle ustalone memdiody, modelu Yakopcica i GMMS,
+    każdy dopasowany do okresu uśrednionego danego nagrania.}
+  \label{fig:przyklady}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{report/fitting/figures/errors.pdf}
+  \caption{Rozkład błędu prądu (lewo) i błędu pola pętli (prawo) wiarygodnych dopasowań dla 63 nagrań.
+    Niebieski: dopasowanie do cykli 1--20, ocena na 120 cyklach. Zielony: dopasowanie do okresu
+    uśrednionego. Pudełka obejmują kwartyle, wąsy dane bez wartości odstających.}
+  \label{fig:bledy}
+\end{figure}
+
+\paragraph{Długie nagrania.}
+Dopasowane do pierwszych 20 cykli i symulowane przez 120, modele przewidują prąd z błędem skutecznym
+7--13\,\% (memdioda 7,4\,\%, Stanford 20\,\%), ale pole pętli odbiega o 7--19\,\% (mediana).
+Przyczynę pokazuje rys.~\ref{fig:dlugi} dla nagrania z silnym stanem przejściowym: memdioda odtwarza
+pierwsze cykle oraz zanik i odbudowę pola pętli w oknie dopasowania, po czym ustala się na stałej
+pętli, podczas gdy zmierzona pętla poszerza się powoli przez kolejne 100 cykli. Tej powolnej ewolucji,
+widocznej też jako dryf między nagraniami (rozdz.~\ref{sec:wyniki}), nie oddaje żaden model
+z pojedynczą zmienną pamięci; wymagałaby ona drugiej, wolniejszej zmiennej stanu.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{report/fitting/figures/long_run.pdf}
+  \caption{Memdioda dopasowana do cykli 1--20 nagrania \SI{1}{Hz}, \SI{1,5}{V} i symulowana przez
+    120 cykli. (a, b) Prąd na początku i na końcu. (c) Pole pętli w kolejnych cyklach; zacieniony
+    obszar to cykle dopasowane.}
+  \label{fig:dlugi}
+\end{figure}
+
+\paragraph{Jeden zestaw parametrów dla wielu warunków.}
+Gdy jeden zestaw parametrów ma opisać kilka nagrań, błędy rosną i różnice między modelami stają się
+wyraźne (rys.~\ref{fig:zbiory}, tab.~\ref{tab:model-wyniki}). Memdioda jako jedyna jest wiarygodna
+niemal na każdym zbiorze (16 z 17) i ma najmniejszą stratę: jest najlepszym wiarygodnym modelem
+na 13 z 16 zbiorów, które mają jakiekolwiek wiarygodne dopasowanie. Wszystkie modele dopasowują
+zbiory nagrań kolejnych 2--3 razy lepiej niż losowe, co jest zgodne z dryfem urządzenia w trakcie
+sesji, choć go nie dowodzi, bo nagrania kolejne obejmują też węższe zakresy amplitud i częstotliwości.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\linewidth]{report/fitting/figures/subsets.pdf}
+  \caption{Końcowa strata dopasowań ze wspólnymi parametrami na 17 zbiorach nagrań. Zielony: zbiory
+    kolejnych nagrań; niebieski: zbiory losowe; puste znaczniki: dopasowania niespełniające kontroli
+    solvera. Czarne kreski: mediany.}
+  \label{fig:zbiory}
+\end{figure}
+
+\paragraph{Identyfikowalność parametrów.}
+Rys.~\ref{fig:parametry} pokazuje położenie 20 parametrów memdiody w ich zakresach poszukiwań dla
+17 zbiorów. Dane wyznaczają dobrze tylko nieliczne: rezystancję szeregową
+\(R_\mathrm{s}\approx\SI{2}{\ohm}\) (rozrzut 0,1 dekady) i rezystancję cieplną warstwa--podłoże
+\(R_\mathrm{fs}\approx\SI{e2}{K/W}\) (rozrzut 0,4 dekady). Pozostałe rozrzucają się na dużej części
+zakresu, mimo że każdy zbiór jest dobrze dopasowany: dane ograniczają kombinacje parametrów, a nie
+ich pojedyncze wartości. Na przykład szybka, słabo zależna od napięcia szybkość przełączania może dać
+tę samą pętlę co wolna i silnie zależna. Etykiety stanów są też zamienne: w niektórych dopasowaniach
+\(I_\mathrm{off}>I_\mathrm{on}\). Podobnie jest w pozostałych modelach, dlatego poszczególnych
+parametrów przełączania nie należy interpretować fizycznie, a zestaw parametrów trzeba stosować
+w całości.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{report/fitting/figures/memdiode_params.pdf}
+  \caption{Parametry memdiody dopasowane na 17 zbiorach nagrań, jako położenie w zakresie poszukiwań
+    (0: dolna granica, 1: górna; skala logarytmiczna dla parametrów skali). Wąskie skupisko oznacza
+    dobrze wyznaczony parametr.}
+  \label{fig:parametry}
+\end{figure}
+
+\subsection{Parametry do projektowania układów}
+
+Tab.~\ref{tab:projekt} zestawia wielkości, które dopasowania wyznaczają wiarygodnie, razem
+z wielkościami zmierzonymi bezpośrednio:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Rezystancja szeregowa:} ok.\ \SI{2}{\ohm} wewnątrz urządzenia jest w szeregu z obszarem
+        przełączającym; nie przełącza się i dodaje się wprost do każdej rezystancji w obwodzie.
+  \item \textbf{Rezystancja przełączana:} obszar przełączający odpowiada tylko za różnicę między
+        zmierzonymi rezystancjami przy małym napięciu (\SIrange{2,2}{14}{\ohm}) a rezystancją szeregową.
+  \item \textbf{Samonagrzewanie:} sieć cieplna daje całkowitą rezystancję cieplną do otoczenia
+        \(R_\mathrm{fs}+R_\mathrm{sa}\approx\SI{115}{K/W}\) (mediana z dopasowań wspólnych). Przy średniej
+        mocy ok.\ \SI{0,5}{W} w nagraniach \SI{1,5}{V} urządzenie nagrzewa się w stanie ustalonym
+        o ok.\ \SI{60}{K}. Warstwa reaguje w ciągu milisekund (\(\tau_\mathrm{f}=C_\mathrm{f}R_\mathrm{fs}\):
+        mediana \SI{3,6}{ms}, zakres \SIrange{1}{150}{ms}), więc przy niskich częstotliwościach grzanie
+        działa w obrębie okresu, a przy wysokich podąża za mocą uśrednioną.
+  \item \textbf{Stała czasowa pamięci:} \(\tau_\mathrm{rel}\) silnie się rozrzuca między zbiorami.
+        Z pomiarów pamięć przy małym napięciu zanika powyżej ok.\ \SIrange{10}{50}{Hz}
+        (rozdz.~\ref{sec:wyniki}), co ogranicza stałe czasowe przełączania do rzędu \SIrange{10}{100}{ms}.
+\end{itemize}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Wielkości do projektowania układów. Wartości dopasowane: memdioda, mediana z 17 dopasowań
+    wspólnych z rozrzutem (odchylenie standardowe) między zbiorami.}
+  \label{tab:projekt}
+  \small
+  \begin{tabular}{lll}
+    \toprule
+    Wielkość & Wartość & Źródło \\
+    \midrule
+    Rezystancja szeregowa \(R_\mathrm{s}\) & \SI{2,0}{\ohm} (rozrzut 0,1 dekady) & dopasowanie \\
+    Rezystancja LRS / HRS przy małym napięciu & \SIrange{2,2}{4,7}{\ohm} / \SIrange{3,2}{14}{\ohm} & pomiar \\
+    Współczynnik on/off & 1,1--4,2 (mediana 1,6) & pomiar \\
+    Napięcie RESET \(V_\mathrm{R}\) & \SI{-0,95}{V} (rozrzut \SI{0,4}{V}) & dopasowanie \\
+    Rezystancja cieplna warstwa--podłoże \(R_\mathrm{fs}\) & \SI{95}{K/W} (rozrzut 0,4 dekady) & dopasowanie \\
+    Rezystancja cieplna podłoże--otoczenie \(R_\mathrm{sa}\) & \SI{23}{K/W} (rozrzut 0,7 dekady) & dopasowanie \\
+    Stała czasowa cieplna warstwy \(\tau_\mathrm{f}\) & \SI{3,6}{ms} (zakres \SIrange{1}{150}{ms}) & dopasowanie \\
+    Samonagrzewanie przy \SI{1,5}{V} (ok.\ \SI{0,5}{W}) & ok.\ \SI{60}{K} & dopasowanie + pomiar \\
+    Prąd szczytowy, napięcie szczytowe & \SI{0,85}{A}, \SI{1,35}{V} & pomiar \\
+    Użyteczny zakres częstotliwości pamięci & do ok.\ \SIrange{10}{50}{Hz} & pomiar \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Do symulacji obwodów zalecamy memdiodę z kompletnym zestawem parametrów z jednego dopasowania,
+a nie mieszanką median, bo parametry są skorelowane. Tab.~\ref{tab:zestaw} podaje zestaw dopasowany
+na losowym zbiorze nr~4: jego dziesięć nagrań obejmuje \SIrange{0,5}{100}{Hz} i \SIrange{0,5}{1,5}{V}
+(sinus i trójkąt), osiąga stratę 0,021, przechodzi kontrolę solvera na każdym nagraniu i ma medianę
+błędu prądu 11\,\%. Zestaw jest ważny w zmierzonym zakresie (\(|v|\le\SI{1,35}{V}\),
+\SIrange{0,5}{200}{Hz}, temperatura pokojowa) i opisuje pętlę ustaloną; nie oddaje stanu przejściowego
+pierwszego cyklu po przerwie ani powolnego dryfu w ciągu dziesiątek cykli, które należy traktować jako
+zmienność urządzenia. Zestaw ilustruje też korelację parametrów: \(\lambda=1\) to tutaj stan o mniejszym
+prądzie (\(I_\mathrm{off}>I_\mathrm{on}\)), przy \(V_\mathrm{S}=\SI{1,93}{V}\) człon SET jest słaby
+w zmierzonym zakresie napięć, a przełączanie realizują człony RESET i relaksacji wraz z zależnością
+prądu od temperatury. Jest to poprawny opis zachowania na zaciskach, ale nie fizyczne przypisanie stanów.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Kompletny zestaw parametrów memdiody (dopasowanie wspólne na losowym zbiorze nr~4, okresy
+    uśrednione) do symulacji obwodów. \(^{*}\): na granicy zakresu poszukiwań.}
+  \label{tab:zestaw}
+  \small
+  \begin{tabular}{ll@{\hspace{2.5em}}ll@{\hspace{2.5em}}ll}
+    \toprule
+    \multicolumn{2}{l}{Równanie prądu} & \multicolumn{2}{l}{Dynamika stanu} & \multicolumn{2}{l}{Sieć cieplna} \\
+    \midrule
+    \(I_\mathrm{on}\)  & \SI{0,0844}{A} & \(\tau_\mathrm{S0}\) & \SI{203}{s} & \(C_\mathrm{f}\) & \SI{50}{\micro J/K} \\
+    \(I_\mathrm{off}\) & \SI{0,243}{A} & \(\eta_\mathrm{S}\) & \SI{15,4}{V^{-1}} & \(R_\mathrm{fs}\) & \SI{71,5}{K/W} \\
+    \(\alpha\)         & \SI{1,65}{V^{-1}} & \(V_\mathrm{S}\) & \SI{1,93}{V} & \(C_\mathrm{s}\) & \SI{10}{mJ/K}\(^{*}\) \\
+    \(R_\mathrm{s}\)   & \SI{1,97}{\ohm} & \(\tau_\mathrm{R0}\) & \SI{0,166}{s} & \(R_\mathrm{sa}\) & \SI{23,0}{K/W} \\
+    \(G_\mathrm{p}\)   & \SI{1,43}{mS} & \(\eta_\mathrm{R}\) & \SI{5,45}{V^{-1}} & \(T_0\) & \SI{298}{K} \\
+    \(E_\mathrm{a,I}\) & \SI{1,00}{eV}\(^{*}\) & \(V_\mathrm{R}\) & \SI{-1,27}{V} & & \\
+                     & & \(\gamma\) & 0,360 & & \\
+                     & & \(\tau_\mathrm{rel0}\) & \SI{21,6}{s} & & \\
+                     & & \(\lambda_\mathrm{eq}\) & 0,541 & & \\
+                     & & \(E_\mathrm{a,ion}\) & \SI{0,490}{eV} & & \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Podsumowanie}
+
+\begin{itemize}[leftmargin=*]
+  \item Mechanizm przełączania nie jest znany, dlatego do skalibrowanych pomiarów dopasowano sześć
+        modeli kompaktowych opartych na różnych obrazach fizycznych, aby uzyskać zweryfikowany model
+        do projektowania układów.
+  \item Modele symulowano jako sztywne układy ODE/DAE i dopasowywano globalną ewolucją różnicową,
+        a następnie L-BFGS; strata łączy błąd prądu i pola pętli, a każde dopasowanie weryfikowano
+        rozwiązaniem z krokiem adaptacyjnym.
+  \item Najlepszym i najbardziej niezawodnym modelem jest memdioda (przewodzenie diodowe z rezystancją
+        szeregową i ulotną pamięcią): najdokładniejsza na pojedynczych nagraniach (mediana NRMSE 3,7\,\%
+        na okresie uśrednionym) i najlepsza przy jednym zestawie parametrów dla wielu nagrań. Drugi
+        wybór to Yakopcic; szczegółowe fizycznie modele JART i Stanford są dla tego urządzenia
+        numerycznie kruche.
+  \item Dane dobrze wyznaczają rezystancję szeregową (ok.\ \SI{2}{\ohm}) i rezystancję cieplną
+        (rzędu \SI{e2}{K/W}); parametry przełączania są skorelowane i trzeba je stosować jako komplet.
+  \item Żaden model nie oddaje powolnego dryfu w ciągu dziesiątek cykli; kolejnymi krokami byłyby
+        druga, wolniejsza zmienna stanu i bezpośredni pomiar temperatury.
+\end{itemize}
+
+
+\section{Dalsze prace}
+
+\begin{itemize}[leftmargin=*]
+  \item Charakteryzacja impulsowa: warunki przełączania, energia, wytrzymałość, retencja.
+  \item Walidacja modeli na danych impulsowych.
+  \item Charakteryzacja optoelektroniczna w kontrolowanym oświetleniu monochromatycznym
+        (LED \SIlist{450;525;625}{nm}).
+\end{itemize}
+
+\printbibliography
+
+\end{document}

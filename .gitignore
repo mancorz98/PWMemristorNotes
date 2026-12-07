@@ -1,0 +1,29 @@
+# LaTeX build artefacts
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.synctex(busy)
+*.toc
+*-SAVE-ERROR
+*.bak
+
+# Compiled documents (rebuild from .tex)
+main_pl.pdf
+report/main.pdf
+report/*/standalone.pdf
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store

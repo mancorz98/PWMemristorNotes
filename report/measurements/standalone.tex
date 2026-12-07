@@ -1,0 +1,12 @@
+% Compile check of the section on its own:  pdflatex standalone.tex  (in this folder)
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx,amsmath}
+\usepackage[european]{circuitikz}
+\usetikzlibrary{decorations.pathreplacing}
+\IfFileExists{booktabs.sty}{\usepackage{booktabs}}{%
+  \newcommand{\toprule}{\hline}\newcommand{\midrule}{\hline}\newcommand{\bottomrule}{\hline}}
+\newcommand{\measdir}{.}
+\begin{document}
+\input{measurements}
+\end{document}

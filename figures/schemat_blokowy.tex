@@ -1,0 +1,35 @@
+% Schemat blokowy układu pomiarowego (rys. fig:blok), wczytywany w main_pl.tex przez \input
+\begin{tikzpicture}[
+  font=\small,
+  blk/.style={draw, rounded corners=3pt, minimum width=2.9cm, minimum height=1.25cm,
+              align=center, line width=0.6pt},
+  dut/.style={blk, line width=1.2pt, fill=blue!8, draw=blue!70!black},
+  arr/.style={-{Stealth[length=2.2mm]}, line width=0.6pt},
+  lbl/.style={font=\footnotesize, text=black!65},
+  node distance=1.0cm and 0.7cm
+]
+  \node[blk] (w1)  {\textbf{ADP3450 W1}\\[1pt]{\footnotesize sygnał wejściowy}};
+  \node[blk, right=of w1] (ic1) {\textbf{IC1 OPA548}\\[1pt]{\footnotesize \(G=1\), ILIM \SI{1,5}{A}}};
+  \node[dut, right=1.5cm of ic1] (mem) {\textbf{Memrystor}\\[1pt]{\footnotesize pad \SI{0,25}{mm^2} / Mo}};
+  \node[blk, right=1.5cm of mem] (u1) {\textbf{U1 INA128}\\[1pt]{\footnotesize \(v\), \(G=1\)}};
+
+  \node[blk, below=1.1cm of mem] (sw2) {\textbf{SW2}\\[1pt]{\footnotesize wybór toru prądu}};
+  \node[blk, below left=1.2cm and -0.9cm of sw2] (sh) {\textbf{Bocznik + U2}\\[1pt]{\footnotesize \SI{0,1}{\ohm}, ok.\ \SI{1}{V/A}}};
+  \node[blk, below right=1.2cm and -0.9cm of sw2] (tia) {\textbf{IC2 TIA}\\[1pt]{\footnotesize \SI{1}{\ohm}, \SI{-1}{V/A}}};
+
+  \coordinate (sA) at ($(sh.south)+(0,-1.0)$);
+  \coordinate (sB) at ($(sh.south)+(0,-1.9)$);
+  \node[fit={(w1.west |- sA) (u1.east |- sB)}, inner sep=0pt, rounded corners=3pt,
+        fill=black!6, draw, line width=0.6pt, align=center]
+       (scopebox) {\textbf{ADP3450: oscyloskop, 14 bit, 1\,M\(\boldsymbol{\Omega}\)}};
+
+  \draw[arr] (w1) -- (ic1);
+  \draw[arr] (ic1) -- node[lbl, above] {FORCE} (mem);
+  \draw[arr] (mem) -- node[lbl, above] {SENSE} (u1);
+  \draw[arr] (mem) -- node[lbl, right] {Mo} (sw2);
+  \draw[arr] (sw2.south) -- ++(0,-0.45) -| (sh.north);
+  \draw[arr] (sw2.south) -- ++(0,-0.45) -| (tia.north);
+  \draw[arr] (sh.south) -- node[lbl, right] {\(i\) (bocznik)} (sh.south |- scopebox.north);
+  \draw[arr] (tia.south) -- node[lbl, right] {\(i\) (TIA)} (tia.south |- scopebox.north);
+  \draw[arr] (u1.south) -- node[lbl, right, pos=0.5] {\(v\)} (u1.south |- scopebox.north);
+\end{tikzpicture}
