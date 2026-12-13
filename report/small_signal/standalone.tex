@@ -1,0 +1,11 @@
+% Compile check of the small-signal section on its own:
+%   pdflatex standalone && bibtex standalone && pdflatex standalone && pdflatex standalone
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx,amsmath,booktabs}
+\newcommand{\ssdir}{.}
+\begin{document}
+\input{small_signal}
+\bibliographystyle{ieeetr}
+\bibliography{references}
+\end{document}

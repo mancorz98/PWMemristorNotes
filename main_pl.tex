@@ -147,7 +147,8 @@ fill=green!30]
             backend=biber,
            ]{biblatex}
            
-\addbibresource{report/fitting/references.bib} % Replace with your .bib file name
+\addbibresource{report/fitting/references.bib}
+\addbibresource{report/small_signal/references.bib} % Replace with your .bib file name
 
 \geometry{tmargin=.75in, bmargin=.75in, lmargin=.75in, rmargin = .75in}  
 
@@ -1094,6 +1095,526 @@ prądu od temperatury. Jest to poprawny opis zachowania na zaciskach, ale nie fi
         druga, wolniejsza zmienna stanu i bezpośredni pomiar temperatury.
 \end{itemize}
 
+
+\section{Admitancja małosygnałowa i lokalna aktywność}
+\label{sec:ss}
+
+Sekcja odpowiada na pytanie, czy memrystor jest \emph{lokalnie aktywny}, tj.\ czy może wzmacniać mały
+sygnał wokół stałoprądowego punktu pracy kosztem energii dostarczanej przez polaryzację. W tym celu
+próbkę pobudzano składową stałą z nałożonym sinusem i z każdego nagrania wyznaczano punkt pracy oraz
+admitancję małosygnałową $Y(j\omega)$ w tym punkcie. Te same dane wyjaśniają efekt widoczny wprost na
+płaszczyźnie $i$--$v$: gdy polaryzacja utrzymuje napięcie z dala od zera, pętla histerezy przestaje być
+ściśnięta i leży w całości w jednej ćwiartce. Nagrania, w których przez część okresu napięcie jest
+stałe, pokazują ponadto relaksację stanu w czasie i uzupełniają opis częstotliwościowy o bezpośredni
+pomiar skal czasowych.
+
+\subsection{Podstawy}
+\label{sec:ss-podstawy}
+
+\paragraph{Admitancja małosygnałowa układu memrystywnego.}
+Sterowany napięciowo układ memrystywny pierwszego rzędu~\cite{chua1976} opisują równania
+\begin{equation}
+  i = G(x, v)\,v, \qquad \frac{\mathrm{d}x}{\mathrm{d}t} = f(x, v),
+  \label{eq:ss-model}
+\end{equation}
+gdzie $x$ to stan wewnętrzny. Polaryzacja $V_0$ ustala punkt pracy $(V_0, X_0, I_0)$, w którym
+$f(X_0, V_0)=0$. Dla małego pobudzenia $v=V_0+\delta v$ linearyzacja~\eqref{eq:ss-model} wokół tego
+punktu daje w dziedzinie Laplace'a admitancję małosygnałową
+\begin{equation}
+  Y(s) = \frac{\delta I(s)}{\delta V(s)}
+       = \underbrace{\frac{\partial i}{\partial v}}_{G}
+       + \frac{\dfrac{\partial i}{\partial x}\,\dfrac{\partial f}{\partial v}}{s - \dfrac{\partial f}{\partial x}}
+       = G + \frac{\Delta G}{1 + s\tau},
+  \qquad \tau = -\left(\frac{\partial f}{\partial x}\right)^{-1},
+  \label{eq:ss-onepole}
+\end{equation}
+z pochodnymi liczonymi w punkcie pracy. Przy wysokiej częstotliwości stan nie nadąża i $Y\to G$
+(konduktancja przy zamrożonym stanie); przy niskiej stan nadąża i $Y\to G+\Delta G$, czyli nachylenie
+$\mathrm{d}I_0/\mathrm{d}V_0$ charakterystyki stałoprądowej. Pomiędzy nimi
+\begin{equation}
+  \mathrm{Re}\,Y(j\omega) = G + \frac{\Delta G}{1+\omega^2\tau^2}, \qquad
+  \mathrm{Im}\,Y(j\omega) = -\frac{\Delta G\,\omega\tau}{1+\omega^2\tau^2}.
+  \label{eq:ss-reim}
+\end{equation}
+Jeśli $\Delta G>0$ (stan zwiększa konduktancję przy wzroście napięcia), prąd opóźnia się względem
+napięcia ($\mathrm{Im}\,Y<0$), a układ zachowuje się jak rezystor równoległy z gałęzią szeregową
+$R_\mathrm{L}$--$L$ (\emph{quasi-indukcyjnie}). Jeśli $\Delta G<0$, prąd wyprzedza napięcie
+($\mathrm{Im}\,Y>0$) i układ zachowuje się \emph{quasi-pojemnościowo}. Ten charakter reaktancyjny
+wytwarza sam stan memrystywny; urządzenie nie magazynuje energii elektrycznej ani magnetycznej.
+
+\paragraph{Lokalna aktywność.}
+Według Chuy~\cite{chua2005,chua2013} dwójnik jest \emph{lokalnie pasywny} w punkcie pracy, jeśli jego
+admitancja małosygnałowa $Y(s)$ jest funkcją dodatnią rzeczywistą. Dla układu o stabilnej odpowiedzi
+(wszystkie bieguny w lewej półpłaszczyźnie), co zachodzi dla każdego nagrania, bo każde osiąga okresowy
+stan ustalony, sprowadza się to do jednego warunku:
+\begin{equation}
+  \text{lokalnie pasywny} \iff \mathrm{Re}\,Y(j\omega) \geq 0 \ \ \text{dla wszystkich } \omega.
+  \label{eq:ss-la}
+\end{equation}
+Układ jest \emph{lokalnie aktywny}, jeśli $\mathrm{Re}\,Y(j\omega)<0$ dla pewnej częstotliwości; tylko
+wtedy może oddawać więcej mocy małosygnałowej, niż pobiera, kosztem energii polaryzacji. Ujemne
+nachylenie charakterystyki stałoprądowej (ujemna rezystancja różniczkowa) to przypadek $\omega\to0$
+tego warunku. W postaci jednobiegunowej~\eqref{eq:ss-reim} $\mathrm{Re}\,Y$ zmienia się monotonicznie
+między $G$ a $G+\Delta G$, więc układ jest lokalnie aktywny tylko wtedy, gdy jedna z tych granic jest
+ujemna. Aby wyodrębnić wkład polaryzacji, wyznacza się też $\mathrm{Re}[Y(V_0)-Y(0)]$; wartość ujemna
+oznaczałaby, że polaryzacja popycha układ w stronę aktywności.
+
+\paragraph{Pętle przy składowej stałej.}
+Relacja memrystywna $i=G(x,v)\,v$ wymusza $i=0$ przy $v=0$ i tylko z tego powodu pętla $i$--$v$
+memrystora jest ściśnięta w początku układu. Gdy składowa stała utrzymuje napięcie po jednej stronie
+zera, nic nie wymusza ściśnięcia: pętla otwiera się wokół punktu pracy i pozostaje w jednej ćwiartce.
+Dla sinusoidalnego małego sygnału $v = V_0 + |U_1|\cos\omega t$ pole pętli wynika wprost z $Y$:
+\begin{equation}
+  \oint i\,\mathrm{d}v = \pi\,|U_1|^2\,\mathrm{Im}\,Y(j\omega).
+  \label{eq:ss-petla}
+\end{equation}
+Przy $v$ na osi poziomej wartość dodatnia oznacza pętlę obieganą zgodnie z ruchem wskazówek zegara
+(quasi-pojemnościowo), a ujemna przeciwnie (quasi-indukcyjnie). Pole pętli nie jest energią rozpraszaną:
+energia pobierana w okresie to $\int v\,i\,\mathrm{d}t$, której część małosygnałowa wynosi
+$\pi|U_1|^2\,\mathrm{Re}\,Y/\omega$.
+
+\subsection{Pomiary i dane}
+\label{sec:ss-dane}
+
+Wszystkie nagrania dotyczą tego samego memrystora, tej samej płytki i tej samej kalibracji co pomiary
+wielkosygnałowe (rozdz.~\ref{sec:kal}); prąd mierzono zawsze przez bocznik (rys.~\ref{fig:obwod}).
+Kalibrację wykonano przy zerowym offsecie akwizycji kanału~2, a w siatce polaryzacji offset ten
+ustawiano na składową stałą danego nagrania. Sprawdzono to na samym memrystorze, którego pętla musi
+przechodzić przez początek układu: we wszystkich nagraniach siatki, w których napięcie przechodzi przez
+zero (offsety \SIrange{-0,5}{0,5}{V}, 126 nagrań łącznie z serią bez offsetu), prąd przy $v=0$ mieści
+się w \SI{\pm 0,25}{mA}, czyli w resztach kalibracji (\SI{0,35}{mA}). Napięcie przy $i=0$ mieści się
+w kilku miliwoltach, z wyjątkiem mediany \SI{-8}{mV} przy offsecie \SI{-0,5}{V}, która wynika z prądu
+\SI{0,2}{mA} przy małej konduktancji, a nie z osobnego błędu napięcia. Ustawienie offsetu nie dodaje
+więc błędu ponad dokładność kalibracji. Przy \SI{\pm 0,75}{} i \SI{\pm 1}{V} napięcie nie przechodzi
+przez zero i tej kontroli nie da się wykonać. Źródło ma ograniczenie prądu \SI{1}{A}. Ponieważ
+napięcie na próbce jest mniejsze od zadanego (rozdz.~\ref{sec:ic1}), wszystkie wyniki odnoszą się do
+napięcia zmierzonego; np.\ amplituda zadana \SI{0,1}{V} daje zmierzoną \SIrange{0,083}{0,096}{V}.
+
+Każde nagranie zawiera 120 okresów po 1000 próbek. Użyto trzech serii (tab.~\ref{tab:ss-siatka}):
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Siatka polaryzacji} (247 nagrań, ok.\ godzina): offset od \SI{-1}{} do \SI{+1}{V}
+        co \SI{0,25}{V} z nałożonym sinusem \SI{10}{}, \SI{100}{} i \SI{1000}{Hz} i amplitudami
+        zadanymi \SIrange{0,1}{0,9}{V}. Najbardziej wewnętrzną pętlą był offset, potem częstotliwość,
+        a na końcu amplituda. Seria skończyła się przy amplitudzie \SI{1,0}{V}, po czterech nagraniach,
+        gdy urządzenie przestało przewodzić (zob.\ \emph{Niezawodność} w rozdz.~\ref{sec:ss-wyniki}).
+  \item \textbf{Seria bez offsetu} (54 nagrania, ok.\ trzy godziny wcześniej): sinus bez składowej
+        stałej, \SIrange{1}{200}{Hz}, amplitudy zadane \SIrange{0,25}{1,5}{V}.
+  \item \textbf{Seria rampowa} (39 nagrań, ok.\ dwie godziny przed siatką). Mimo nazw generatora
+        RampUp i RampDown nie są to przebiegi piłokształtne (rys.~\ref{fig:ss-rampa}): w każdym okresie
+        napięcie zmienia się liniowo między $-A$ a $+A$ przez połowę okresu i jest utrzymywane na $+A$
+        przez drugą połowę. RampUp: narastanie od $-A$, potem podtrzymanie; RampDown: skok z $-A$ na
+        $+A$, podtrzymanie, potem opadanie. Amplitudy zadane \SI{0,25}{} i \SI{0,5}{V} przy
+        \SIrange{1}{200}{Hz} oraz \SI{0,75}{V} przy \SI{1}{} i \SI{2}{Hz} (przy \SI{2}{Hz} tylko RampUp).
+\end{itemize}
+Kilka dodatkowych nagrań sinusoidalnych bez offsetu powiela serię bez offsetu i nie jest używanych.
+Dwie dalsze serie rampowe tego samego urządzenia (jedna sprzed serii rampowej, jedna po zakończeniu
+siatki) służą tylko do sprawdzenia powtarzalności.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Nagrania użyte w tej sekcji, każde po 120 okresów z 1000 próbkami. Dwie pierwsze serie to
+    sinusy; seria rampowa zmienia napięcie między $\pm A$ i podtrzymuje $+A$ przez połowę okresu.}
+  \label{tab:ss-siatka}
+  \small
+  \begin{tabular}{lllll}
+    \toprule
+    Seria & Offset [V] & $f$ [Hz] (próbkowanie) & Amplituda zadana [V] & Nagrania \\
+    \midrule
+    Siatka polaryzacji & $-1; -0{,}75; \dots; +1$ & 10 (10\,kS/s), 100 (100\,kS/s), & 0,1; 0,2; \dots; 0,9 & 243 \\
+                       &                          & 1000 (1\,MS/s)                  & 1,0 (10\,Hz, $\le -0{,}25$\,V) & 4 \\
+    Bez offsetu & 0 & 1, 2, 3, 5, 10, 20, 50, 100, 200 & 0,25; 0,5; \dots; 1,5 & 54 \\
+    Rampa & 0 & 1, 2, 3, 5, 10, 20, 50, 100, 200 & 0,25; 0,5 & 37 \\
+                         &   & 1, 2                             & 0,75 & 2 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Przetwarzanie danych}
+
+Analizę zaimplementowano w \texttt{ours\_2.py}. Dla każdego nagrania:
+\begin{enumerate}[leftmargin=*]
+  \item Surowe sygnały kalibruje się wzorami~\eqref{eq:kal-v}--\eqref{eq:kal-i}. Pierwszy okres,
+        zawierający odpowiedź na skok polaryzacji, jest odrzucany, a resztę przycina się do całkowitej
+        liczby okresów.
+  \item \textbf{Lock-in.} Wartości średnie dają punkt pracy $(V_0, I_0)$, a zespolone amplitudy
+        $k$-tej harmonicznej to
+        \begin{equation}
+          U_k = \frac{2}{T_N}\int_0^{T_N} v(t)\,e^{-jk\omega t}\,\mathrm{d}t, \qquad
+          I_k = \frac{2}{T_N}\int_0^{T_N} i(t)\,e^{-jk\omega t}\,\mathrm{d}t,
+        \end{equation}
+        gdzie $T_N$ to analizowana całkowita liczba okresów. Admitancja to $Y=I_1/U_1$, zawsze
+        ze \emph{zmierzonym} napięciem $U_1$.
+  \item \textbf{Liniowość:} stosunek $|I_2|/|I_1|$ mierzy odejście od reżimu małosygnałowego.
+  \item \textbf{Stacjonarność:} $Y$ liczy się też osobno dla pierwszej i drugiej połowy nagrania;
+        ich względna różnica mierzy dryf stanu w trakcie nagrania.
+  \item Wykluczane są nagrania, w których ponad 0,1\,\% próbek osiąga ograniczenie \SI{1}{A}
+        (34 z 247 nagrań siatki, wszystkie przy offsetach \SI{\pm 0,75}{} lub \SI{\pm 1}{V}
+        i amplitudach od \SI{0,5}{V}), oraz nagrania z $|Y|<\SI{10}{mS}$, w których urządzenie
+        przestało przewodzić (trzy ostatnie nagrania siatki). Zostaje 210 nagrań siatki.
+\end{enumerate}
+Następnie dla każdej polaryzacji i częstotliwości:
+\begin{enumerate}[leftmargin=*]
+  \setcounter{enumi}{5}
+  \item \textbf{Ekstrapolacja do zerowej amplitudy.} Gładka nieliniowość daje admitancję parzystą
+        względem amplitudy, $Y(|U_1|)=Y_0+c\,|U_1|^2+\dots$; tę postać dopasowuje się (zespolona metoda
+        najmniejszych kwadratów) do nagrań z $|U_1|\le\SI{0,45}{V}$ (amplitudy zadane
+        \SIrange{0,1}{0,4}{V}). Podawana dalej admitancja małosygnałowa to $Y_0$; niewiele różni się
+        ona od admitancji przy najmniejszej amplitudzie, którą też pokazano.
+  \item \textbf{Dopasowanie jednobiegunowe.} Wzór~\eqref{eq:ss-onepole} dopasowuje się do trzech wartości
+        $Y_0(j\omega)$ każdej polaryzacji zespoloną metodą najmniejszych kwadratów z resztami względnymi
+        do $|Y_0|$. $\tau$ ograniczono do jednej dekady poza mierzonym pasmem
+        (\SI{16}{\micro s} do \SI{160}{ms}); dopasowanie kończące się na granicy nie ma bieguna w paśmie
+        i jego $G$ i $\Delta G$ nie dają się rozdzielić.
+  \item \textbf{Nachylenie stałoprądowe:} $\Delta I_0/\Delta V_0$ między sąsiednimi punktami pracy przy
+        najmniejszej amplitudzie.
+\end{enumerate}
+
+\paragraph{Nagrania rampowe.}
+Nagrania rampowe uśrednia się po okresie w ten sam sposób, po odrzuceniu pierwszego okresu. Generator
+jest zsynchronizowany z akwizycją, więc podtrzymanie to druga połowa okresu dla RampUp i pierwsza dla
+RampDown. Na każdym końcu podtrzymania odrzuca się 1\,\% okresu, gdzie źródło ustala się po załamaniu.
+W czasie podtrzymania napięcie spada o co najwyżej \SI{0,08}{V}, bo prąd rośnie na rezystancji źródła,
+dlatego stan śledzi się przez konduktancję cięciwową $G(t)=i/v$, z czasem $t$ liczonym od początku
+podtrzymania. Każde podtrzymanie dopasowuje się pojedynczą i rozciągniętą funkcją wykładniczą:
+\begin{equation}
+  G(t)=G_\infty-\Delta G\,e^{-t/\tau}, \qquad G(t)=G_\infty-\Delta G\,e^{-(t/\tau_\beta)^\beta}.
+\end{equation}
+$\tau$ dłuższe od podtrzymania oznacza się jako nierozdzielone.
+
+Pętle z rys.~\ref{fig:ss-petle} to średnie po okresie (wszystkie okresy po pierwszym uśrednione próbka
+po próbce względem fazy wymuszenia). Ich pole $\oint i\,\mathrm{d}v$ liczy się metodą trapezów;
+w odróżnieniu od analizy wielkosygnałowej (rozdz.~\ref{sec:przetwarzanie}) znak jest zachowywany,
+bo określa kierunek obiegu.
+
+\subsection{Wyniki}
+\label{sec:ss-wyniki}
+
+\paragraph{Punkty pracy i część rzeczywista admitancji.}
+Rys.~\ref{fig:ss-polaryzacja} i tab.~\ref{tab:ss-y} podsumowują admitancję małosygnałową w siatce
+polaryzacji. Charakterystyka stałoprądowa (rys.~\ref{fig:ss-polaryzacja}(a)) jest monotoniczna,
+a jej nachylenie między sąsiednimi punktami pracy wynosi co najmniej \SI{85}{mS}, więc nie ma ujemnej
+rezystancji różniczkowej.
+\begin{itemize}[leftmargin=*]
+  \item $\mathrm{Re}\,Y$ jest dodatnie dla każdej polaryzacji i częstotliwości; najmniejsza wartość to
+        \SI{64}{mS} przy $V_0=0$ i \SI{1}{kHz}. Żadne z 357 nagrań sinusoidalnych nie ma
+        $\mathrm{Re}\,Y<0$, przy żadnej amplitudzie.
+  \item $\mathrm{Re}\,Y$ jest najmniejsze przy zerowej polaryzacji i rośnie z $|V_0|$, do ok.\
+        \SI{1}{S} przy \SI{+0,87}{V}. Polaryzacja zawsze więc dodaje konduktancję:
+        $\mathrm{Re}[Y(V_0)-Y(0)]\geq\SI{18}{mS}$ przy każdej niezerowej polaryzacji i częstotliwości.
+  \item Przy dodatniej polaryzacji $\mathrm{Re}\,Y$ maleje z częstotliwością, np.\ z \SI{531}{} do
+        \SI{381}{} i \SI{263}{mS} przy \SI{+0,45}{V} dla \SI{10}{}, \SI{100}{} i \SI{1000}{Hz};
+        przy ujemnej prawie nie zależy od częstotliwości.
+\end{itemize}
+W sensie~\eqref{eq:ss-la} urządzenie jest więc \textbf{lokalnie pasywne we wszystkich zmierzonych
+punktach pracy}, od \SI{-0,9}{} do \SI{+0,87}{V} i od \SI{10}{Hz} do \SI{1}{kHz}, bez śladu wzmocnienia
+małosygnałowego zasilanego polaryzacją.
+
+W pobliżu zerowej polaryzacji odpowiedź jest silnie nieliniowa (rys.~\ref{fig:ss-polaryzacja}(d)): przy
+$V_0=0$ druga harmoniczna sięga 22--28\,\% podstawowej nawet przy najmniejszej amplitudzie, a przy
+\SI{-0,24}{V} 16--17\,\%. Dla $V_0\ge\SI{+0,23}{V}$ i $V_0\le\SI{-0,48}{V}$ nie przekracza 6,5\,\%.
+Dlatego admitancję ekstrapoluje się do zerowej amplitudy.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\linewidth]{report/small_signal/figures/bias.pdf}
+  \caption{Siatka polaryzacji: wielkości małosygnałowe względem zmierzonej polaryzacji $V_0$.
+    (a) Punkty pracy (prąd średni). (b) Część rzeczywista i (c) urojona admitancji ekstrapolowanej
+    do zerowej amplitudy. (d) Druga harmoniczna prądu względem podstawowej przy najmniejszej amplitudzie
+    (\SI{0,1}{V} zadane).}
+  \label{fig:ss-polaryzacja}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Admitancja małosygnałowa $Y_0$ (ekstrapolowana do zerowej amplitudy) w siatce polaryzacji,
+    w mS. $V_0$ to zmierzona polaryzacja przy \SI{10}{Hz}; przy pozostałych częstotliwościach zgadza się
+    w granicach \SI{5}{mV}, poza offsetem \SI{-1}{V} (\SI{-0,89}{} i \SI{-0,91}{V}).}
+  \label{tab:ss-y}
+  \begin{tabular}{rrrrrrr}
+    \toprule
+    & \multicolumn{3}{c}{Re $Y_0$ [mS]} & \multicolumn{3}{c}{Im $Y_0$ [mS]} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+    $V_0$ [V] & 10\,Hz & 100\,Hz & 1\,kHz & 10\,Hz & 100\,Hz & 1\,kHz \\
+    \midrule
+    $-0{,}94$ & 609 & 869 & 649 & $-119{,}6$ & $-207{,}8$ & $-3{,}4$ \\
+    $-0{,}72$ & 461 & 527 & 489 & $12{,}6$ & $9{,}6$ & $-6{,}8$ \\
+    $-0{,}48$ & 351 & 360 & 384 & $11{,}1$ & $2{,}4$ & $-2{,}6$ \\
+    $-0{,}24$ & 225 & 219 & 214 & $9{,}2$ & $2{,}5$ & $-0{,}3$ \\
+    $0{,}00$ & 124 & 102 & 64 & $1{,}6$ & $0{,}6$ & $0{,}1$ \\
+    $+0{,}23$ & 215 & 157 & 82 & $-51{,}6$ & $-17{,}5$ & $-5{,}5$ \\
+    $+0{,}45$ & 531 & 381 & 263 & $-111{,}5$ & $-56{,}6$ & $-20{,}4$ \\
+    $+0{,}67$ & 894 & 751 & 637 & $-106{,}4$ & $-101{,}9$ & $-82{,}8$ \\
+    $+0{,}87$ & 994 & 873 & 784 & $-78{,}3$ & $-84{,}8$ & $-57{,}6$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Część urojona i pętle w jednej ćwiartce.}
+Część urojona (rys.~\ref{fig:ss-polaryzacja}(c)) wyraźnie zależy od polaryzacji:
+\begin{itemize}[leftmargin=*]
+  \item Przy dodatniej polaryzacji $\mathrm{Im}\,Y$ jest ujemne, od \SI{-5}{} do \SI{-112}{mS}: prąd
+        opóźnia się względem napięcia. W ujęciu~\eqref{eq:ss-onepole} stan zwiększa konduktancję przy
+        wzroście napięcia ($\Delta G>0$), co odpowiada tendencji typu SET.
+  \item Przy \SIrange{-0,72}{-0,24}{V} i \SIrange{10}{100}{Hz} $\mathrm{Im}\,Y$ jest małe i dodatnie
+        (\SIrange{+2}{+13}{mS}): prąd wyprzedza napięcie. Tu większe $|v|$ powoli \emph{obniża}
+        konduktancję, co odpowiada tendencji typu RESET.
+  \item Przy zerowej polaryzacji $\mathrm{Im}\,Y$ jest bliskie zeru ($\le\SI{1,6}{mS}$).
+\end{itemize}
+Takie przeciwne zachowanie dla obu polaryzacji jest zgodne z bipolarnym przełączaniem rezystywnym.
+
+Odpowiadające temu pętle pokazuje rys.~\ref{fig:ss-petle}. Gdy offset przekracza amplitudę, napięcie
+nie przechodzi przez zero, a pętla jest otwarta i zamknięta w jednej ćwiartce, zgodnie
+z rozdz.~\ref{sec:ss-podstawy}; przy zerowym offsecie pętla przechodzi przez początek układu i jest
+ściśnięta. Pętle przy dodatniej polaryzacji są obiegane przeciwnie do ruchu wskazówek zegara, a przy
+ujemnej (\SIrange{10}{100}{Hz}) zgodnie z nim, w zgodzie ze znakiem $\mathrm{Im}\,Y$. Maleją
+z częstotliwością, np.\ przy offsecie \SI{+0,5}{V} z \SI{-10,9}{} do \SI{-6,0}{} i \SI{-2,5}{mW},
+bo stan nadąża za coraz mniejszą częścią wymuszenia.
+
+Wzór~\eqref{eq:ss-petla} wiąże pętlę z wynikiem lock-in; rys.~\ref{fig:ss-kontrola} sprawdza go na
+wszystkich 95 nieobciętych nagraniach, w których napięcie pozostaje po jednej stronie zera. Pole pętli
+i $\pi|U_1|^2\,\mathrm{Im}\,Y$ zgadzają się z medianą różnicy względnej 0,03\,\% i w granicach 2\,\%
+dla 99\,\% nagrań. Pętla w jednej ćwiartce i część urojona admitancji to więc ten sam efekt,
+obserwowany w dziedzinie czasu i częstotliwości.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{report/small_signal/figures/loops.pdf}
+  \caption{Pętle $i$--$v$ uśrednione po okresie przy amplitudzie zadanej \SI{0,2}{V} dla wybranych
+    offsetów (kolumny) i częstotliwości (wiersze). Czerwony: obieg przeciwny do ruchu wskazówek zegara
+    ($\oint i\,\mathrm{d}v<0$, prąd opóźniony); niebieski: zgodny (prąd wyprzedza). Strzałka wskazuje
+    kierunek obiegu. Tylko kolumna z zerowym offsetem przechodzi przez $v=0$ i jest ściśnięta.}
+  \label{fig:ss-petle}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.5\linewidth]{report/small_signal/figures/loop_check.pdf}
+  \caption{Pole pętli w okresie względem przewidywania $\pi|U_1|^2\,\mathrm{Im}\,Y$ ze wzoru~\eqref{eq:ss-petla}
+    na podstawie lock-in, dla 95 nieobciętych nagrań nieprzechodzących przez $v=0$. Linia: równość.}
+  \label{fig:ss-kontrola}
+\end{figure}
+
+\paragraph{Zależność od amplitudy.}
+Rys.~\ref{fig:ss-amplituda} pokazuje admitancję względem zmierzonej amplitudy, czyli funkcję opisującą
+urządzenia. Przy \SI{+0,75}{} i \SI{+1}{V} $\mathrm{Re}\,Y$ zmienia się o co najwyżej 12\,\% w zakresie
+nieobciętych amplitud. Między \SI{0}{} a \SI{+0,5}{V} rośnie gładko z amplitudą, nawet czterokrotnie,
+bo większe wychylenia sięgają silnie przewodzącego obszaru przy dodatnim napięciu. Przy ujemnej
+polaryzacji zmienia się o 5--35\,\%, częściowo skokowo: np.\ przy \SI{-0,75}{V} i \SI{100}{Hz} skacze
+o 28\,\% między sąsiednimi amplitudami, a przy \SI{-1}{V} i \SI{10}{Hz} rośnie z \SI{0,53}{} do
+\SI{1,0}{S} między $|U_1|\approx\SI{0,18}{}$ a \SI{0,25}{V}. Takie skoki oznaczają przełączenie stanu
+w trakcie serii, a nie gładką nieliniowość. We wszystkich przypadkach $\mathrm{Re}\,Y$ pozostaje dodatnie,
+więc odpowiedź wielkosygnałowa także nie jest aktywna.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{report/small_signal/figures/amplitude.pdf}
+  \caption{Admitancja względem zmierzonej amplitudy $|U_1|$ dla każdego offsetu (kolor) przy \SI{10}{},
+    \SI{100}{} i \SI{1000}{Hz}. Puste znaczniki: nagrania na ograniczeniu prądu \SI{1}{A} (nieużywane).
+    Linia kropkowana: górna granica zakresu użytego do ekstrapolacji do zerowej amplitudy.}
+  \label{fig:ss-amplituda}
+\end{figure}
+
+\paragraph{Jednobiegunowy model stanu.}
+Rys.~\ref{fig:ss-biegun} pokazuje dopasowanie~\eqref{eq:ss-onepole} dla każdej polaryzacji:
+\begin{itemize}[leftmargin=*]
+  \item przy dodatniej polaryzacji $\Delta G=\SIrange{101}{263}{mS}$ i $\tau=\SIrange{1,1}{3,9}{ms}$,
+        co w ujęciu obwodowym odpowiada gałęzi $R_\mathrm{L}=1/\Delta G\approx\SIrange{4}{10}{\ohm}$
+        w szeregu z $L=\tau/\Delta G\approx\SIrange{7}{15}{mH}$, równoległej do $1/G$;
+  \item przy \SI{-0,72}{} i \SI{-0,48}{V} wychodzi małe ujemne $\Delta G$ (\SI{-49}{} i \SI{-25}{mS}),
+        a $G+\Delta G$ pozostaje wyraźnie dodatnie;
+  \item przy \SI{-0,24}{} i \SI{-0,94}{V} $\tau$ kończy na granicy, więc w paśmie nie ma rozdzielonego bieguna;
+  \item obie granice, $G$ i $G+\Delta G$, są dodatnie przy każdej polaryzacji z rozdzielonym dopasowaniem
+        (rys.~\ref{fig:ss-biegun}(c)), co potwierdza lokalną pasywność także w obrazie jednobiegunowym.
+\end{itemize}
+Model jednobiegunowy dobrze opisuje $\mathrm{Re}\,Y$, ale nie $\mathrm{Im}\,Y$ (rys.~\ref{fig:ss-biegun}(b)).
+Przy \SI{+0,67}{} i \SI{+0,87}{V} zmierzone $\mathrm{Im}\,Y$ jest prawie płaskie od \SI{10}{Hz} do
+\SI{1}{kHz} (np.\ \SI{-78}{}, \SI{-85}{} i \SI{-58}{mS} przy \SI{+0,87}{V}), czego jeden biegun nie
+daje: jego $\mathrm{Im}\,Y$ ma maksimum przy $\omega\tau=1$ i maleje po obu stronach. Płaska część
+urojona wskazuje na rozkład stałych czasowych, czyli więcej niż jeden proces stanu albo proces rozłożony.
+Reszty względne 2--14\,\% zaniżają niedopasowanie, bo dominuje w nich większa część rzeczywista.
+Z dopasowania należy więc brać tylko znaki $\Delta G$ i granice konduktancji; pojedyncze wartości $\tau$
+i $L$ nie są wiarygodne. Trzy częstotliwości na polaryzację nie wystarczą, by rozdzielić tę strukturę.
+
+Drugą wskazówką wolniejszych procesów jest to, że przy dodatniej polaryzacji nachylenie charakterystyki
+stałoprądowej przekracza admitancję przy \SI{10}{Hz}: np.\ \SI{1,41}{S} między \SI{+0,67}{} a
+\SI{+0,87}{V}, podczas gdy $\mathrm{Re}\,Y(\SI{10}{Hz})$ wynosi \SIrange{0,89}{0,99}{S} w obu sąsiednich
+punktach. Część konduktancji dodają więc zmiany stanu wolniejsze niż \SI{10}{Hz}; nagrania rampowe
+pokazują je wprost.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{report/small_signal/figures/one_pole.pdf}
+  \caption{Dopasowanie jednobiegunowe $Y=G+\Delta G/(1+j\omega\tau)$ dla każdej polaryzacji.
+    (a) Część rzeczywista i (b) urojona $Y_0$ względem częstotliwości: dane (znaczniki) i dopasowanie
+    (linie, tylko w mierzonym paśmie; brak, gdy $\tau$ skończyło na granicy, puste znaczniki).
+    (c) Granice konduktancji: stan zamrożony ($G$) i stan nadążający ($G+\Delta G$).
+    (d) Wkład stanu $\Delta G$ z dopasowanym $\tau$; czerwony: quasi-indukcyjny, niebieski: quasi-pojemnościowy.}
+  \label{fig:ss-biegun}
+\end{figure}
+
+\paragraph{Zerowa polaryzacja w szerszym paśmie.}
+Seria bez offsetu rozszerza zakres częstotliwości do \SI{1}{Hz}, ale tylko przy amplitudach zadanych
+od \SI{0,25}{V} (rys.~\ref{fig:ss-zero}). $\mathrm{Re}\,Y$ (\SIrange{164}{471}{mS}) rośnie z amplitudą
+i w stronę niskich częstotliwości, a $\mathrm{Im}\,Y$ jest ujemne w każdym punkcie (do \SI{-59}{mS}),
+z największym modułem między \SI{2}{} a \SI{10}{Hz} przy większych amplitudach. Dopasowanie
+jednobiegunowe do nagrań \SI{0,25}{V} daje $\tau\approx\SI{14}{ms}$, o rząd wielkości więcej niż przy
+dodatniej polaryzacji w siatce, co znów wskazuje na więcej niż jedną skalę czasową. Nagrania te wykonano
+ok.\ trzy godziny przed siatką, więc stan urządzenia mógł być inny; dlatego nie łączy się ich z siatką
+w żadnym dopasowaniu.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\linewidth]{report/small_signal/figures/zero_bias.pdf}
+  \caption{Seria bez offsetu: (a) część rzeczywista i (b) urojona admitancji względem częstotliwości,
+    jedna linia na amplitudę zadaną.}
+  \label{fig:ss-zero}
+\end{figure}
+
+\paragraph{Dziedzina czasu: relaksacja przy stałym napięciu.}
+W czasie podtrzymania w nagraniach rampowych napięcie jest stałe, ale prąd nadal rośnie
+(rys.~\ref{fig:ss-rampa}); to relaksacja stanu przy stałym napięciu, obserwowana wprost w czasie.
+Rys.~\ref{fig:ss-relaksacja} podsumowuje wszystkie podtrzymania, a tab.~\ref{tab:ss-relaksacja} podaje
+dopasowania najdłuższych (wymuszenie \SI{1}{Hz}, \SI{0,48}{s}):
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Konduktancja rośnie w każdym podtrzymaniu.} Po skoku z $-A$ na $+A$ (RampDown) startuje
+        nisko i rośnie 4--9-krotnie w ciągu pół sekundy, np.\ z \SI{56}{} do \SI{378}{mS} przy
+        \SI{+0,46}{V}. Po narastaniu (RampUp) część tej zmiany zaszła już w czasie rampy, więc
+        podtrzymanie startuje wyżej (\SI{293}{mS}). Kierunek zgadza się z wynikiem małosygnałowym przy
+        dodatniej polaryzacji ($\Delta G>0$, prąd opóźniony): dodatnie napięcie zwiększa konduktancję
+        z opóźnieniem.
+  \item \textbf{Stan końcowy wyznacza napięcie, nie droga.} Po podtrzymaniach \SI{0,48}{s} RampUp
+        i RampDown osiągają tę samą konduktancję z dokładnością 2,5\,\% (264/258, 384/378 i 473/469\,mS
+        przy \SI{+0,24}{}, \SI{+0,46}{} i \SI{+0,68}{V}), choć wartości początkowe różnią się 3--8-krotnie.
+        Na rys.~\ref{fig:ss-relaksacja}(d) wartości końcowe obu przebiegów zgadzają się też przy każdym
+        krótszym podtrzymaniu.
+  \item \textbf{Nie ma jednej stałej czasowej.} Pojedyncza funkcja wykładnicza dopasowuje każde długie
+        podtrzymanie z dokładnością 0,5--7\,\% całkowitej zmiany, ale jej $\tau$ zależy od okna obserwacji
+        (rys.~\ref{fig:ss-relaksacja}(c)): rośnie z ok.\ \SI{5}{ms} dla podtrzymania \SI{10}{ms} do ok.\
+        \SI{100}{ms} dla \SI{0,48}{s}, w przybliżeniu jak (długość podtrzymania)$^{0,7}$. Proces
+        o jednej stałej czasowej dawałby to samo $\tau$ dla każdego okna dłuższego niż $\tau$; rozkład
+        skal czasowych daje właśnie takie zachowanie, bo każde okno widzi głównie procesy o swojej
+        długości. Na długich podtrzymaniach rozciągnięta funkcja wykładnicza daje $\beta=0{,}84$--$0{,}95$,
+        nieco szerzej niż pojedyncza.
+  \item \textbf{Wyższe napięcie relaksuje szybciej.} Przy wymuszeniu \SI{1}{Hz} stała czasowa RampDown
+        maleje ze \SI{144}{} do \SI{99}{} i \SI{64}{ms}, gdy napięcie podtrzymania rośnie z \SI{+0,24}{}
+        do \SI{+0,46}{} i \SI{+0,68}{V}, co jest typowe dla zmian stanu aktywowanych polem lub temperaturą.
+\end{itemize}
+Podtrzymania \SI{10}{ms} i krótsze (wymuszenie \SIrange{50}{200}{Hz}) zmieniają konduktancję tylko
+o \SIrange{9}{60}{mS}, porównywalnie z tętnieniem uśrednionego prądu, więc ich dopasowania są słabe
+(rms 7--58\,\% zmiany) i pominięto je na rys.~\ref{fig:ss-relaksacja}(c).
+
+Relaksacja jest powtarzalna: trzy serie rampowe nagrane w odstępach ok.\ 1,5 i 3 godzin dają przy
+\SI{1}{Hz} i \SI{+0,46}{V} $\tau=\SI{96}{}$, \SI{99}{} i \SI{88}{ms} (RampDown) oraz \SI{135}{},
+\SI{137}{} i \SI{140}{ms} (RampUp). Ostatnią serię nagrano po tym, jak urządzenie przestało przewodzić
+pod koniec siatki i odzyskało przewodzenie; jej konduktancja końcowa jest niższa (\SIrange{270}{280}{mS}
+zamiast \SIrange{340}{384}{mS}), ale skale czasowe są te same.
+
+Razem z wynikami małosygnałowymi daje to spójny obraz: dopasowania jednobiegunowe przy dodatniej
+polaryzacji dają \SIrange{1}{4}{ms}, seria bez offsetu \SI{14}{ms}, a podtrzymania pokazują relaksację
+od kilku milisekund do co najmniej \SI{0,5}{s}. Dynamika stanu obejmuje więc co najmniej dwie dekady
+czasu i dlatego część urojona admitancji jest prawie płaska między \SI{10}{Hz} a \SI{1}{kHz}.
+
+Moc wydzielana w czasie podtrzymania sięga ok.\ \SI{0,2}{W} (\SI{0,32}{A} przy \SI{0,68}{V}).
+Samonagrzewanie o stałych czasowych cieplnych w tym samym zakresie (por.\ $\tau_\mathrm{f}$
+w tab.~\ref{tab:projekt}) mogłoby więc przyczyniać się do powolnego wzrostu konduktancji; tych danych
+nie da się użyć do rozdzielenia stanu cieplnego i jonowego.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.9\linewidth]{report/small_signal/figures/ramp_waveform.pdf}
+  \caption{Jeden okres (średnia z okresów 2--120) nagrań rampowych przy \SI{10}{Hz} i amplitudzie
+    zadanej \SI{0,5}{V}. (a) RampUp: narastanie od $-A$ do $+A$, potem podtrzymanie. (b) RampDown: skok
+    na $+A$, podtrzymanie, potem opadanie. Zacieniono analizowane podtrzymanie przy stałym napięciu,
+    w czasie którego prąd nadal rośnie.}
+  \label{fig:ss-rampa}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{report/small_signal/figures/relaxation.pdf}
+  \caption{Relaksacja konduktancji cięciwowej $i/v$ przy stałym napięciu (seria rampowa).
+    (a, b) Konduktancja względem czasu od początku podtrzymania przy \SI{+0,46}{V}, jedna krzywa na
+    częstotliwość wymuszenia, czyli długość podtrzymania (logarytmiczna oś czasu). (c) Stała czasowa
+    pojedynczej funkcji wykładniczej względem długości podtrzymania (pełne kwadraty: RampDown, puste koła:
+    RampUp; kolor: napięcie podtrzymania; tylko dopasowania z $\tau$ krótszym od podtrzymania i rms
+    poniżej 10\,\% zmiany). (d) Konduktancja na początku (kropkowana) i na końcu (ciągła) podtrzymania.}
+  \label{fig:ss-relaksacja}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Dopasowania najdłuższych podtrzymań (wymuszenie \SI{1}{Hz}, długość \SI{0,48}{s}):
+    konduktancja cięciwowa na początku i na końcu podtrzymania, $\tau$ pojedynczej funkcji wykładniczej
+    oraz $\tau_\beta$ i $\beta$ rozciągniętej funkcji wykładniczej.}
+  \label{tab:ss-relaksacja}
+  \begin{tabular}{llrrrrr}
+    \toprule
+    Napięcie & Przebieg & $G$ pocz.\ [mS] & $G$ końc.\ [mS] & $\tau$ [ms] & $\tau_\beta$ [ms] & $\beta$ \\
+    \midrule
+    \SI{+0,24}{V} & RampUp   & 178 & 264 & 161 & 172 & 0,84 \\
+                  & RampDown &  62 & 258 & 144 & 147 & 0,88 \\
+    \SI{+0,46}{V} & RampUp   & 293 & 384 & 137 & 140 & 0,85 \\
+                  & RampDown &  56 & 378 &  99 &  95 & 0,84 \\
+    \SI{+0,68}{V} & RampUp   & 408 & 473 & 104 & 102 & 0,95 \\
+                  & RampDown &  53 & 469 &  64 &  61 & 0,90 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Niezawodność.}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Koniec serii.} Nagranie z offsetem \SI{-1}{V} i amplitudą \SI{1,0}{V} doprowadziło
+        napięcie zadane do \SI{-2}{V} i prąd do ograniczenia \SI{1}{A}; admitancje obu połówek tego
+        nagrania różnią się o dwukrotność ich modułu. W kolejnych trzech nagraniach (offsety
+        \SIrange{-0,75}{-0,25}{V}) przez urządzenie płynęło mniej niż \SI{10}{mA} przy \SI{\pm 1,4}{V}
+        ($|Y|\approx\SI{3}{mS}$, ok.\ \SI{350}{\ohm}) wobec \SI{60}{mS} do \SI{1}{S} wcześniej. Urządzenie
+        przełączyło się w stan niemal nieprzewodzący albo utracono kontakt. Seria kończy się w tym
+        miejscu, a nagrania te nie są używane.
+  \item \textbf{Dryf w obrębie nagrania.} Admitancje obu połówek nagrania różnią się o 2,8\,\% (mediana);
+        27 z 210 użytecznych nagrań siatki różni się o ponad 10\,\% (co najwyżej 25\,\%), głównie przy
+        małej amplitudzie w pobliżu \SI{0}{} i \SI{+0,25}{V}, gdzie stan wciąż relaksuje po skoku
+        polaryzacji.
+  \item \textbf{Offset \SI{-1}{V}.} Punkt pracy przy tym offsecie nie jest powtarzalny: przy \SI{10}{}
+        i \SI{100}{Hz} prądy średnie wynoszą \SI{-266}{} i \SI{-538}{mA} przy niemal tym samym napięciu,
+        admitancja skacze z amplitudą, a pętla zmienia kierunek z zgodnego z ruchem wskazówek zegara przy
+        \SI{10}{Hz} na silnie przeciwny przy \SI{100}{Hz}. Stan przełączył się w tej części serii,
+        więc wartości dla \SI{-1}{V} nie opisują jednego ustalonego punktu pracy.
+  \item \textbf{Elementy pasożytnicze.} Szeregowa indukcyjność przewodów lub przesunięcie czasowe między
+        kanałami ADC dodawałyby część urojoną rosnącą z częstotliwością. Zmierzone $|\mathrm{Im}\,Y|$ jest
+        największe przy \SIrange{10}{100}{Hz} i maleje przy \SI{1}{kHz}, więc pochodzi od stanu
+        urządzenia. Wyjątkiem jest małe ujemne $\mathrm{Im}\,Y$ przy ujemnej polaryzacji i \SI{1}{kHz}
+        (faza $\le\ang{0,8}$), odpowiadające przesunięciu ok.\ \SI{2}{\micro s}, czyli dwóch próbek;
+        może to być artefakt układu.
+  \item \textbf{Zakres częstotliwości.} Lokalną pasywność wykazano tylko między \SI{10}{Hz} a \SI{1}{kHz}
+        (przy zerowej polaryzacji od \SI{1}{Hz}). Aktywności poza tym pasmem te dane nie wykluczają,
+        choć nic w zmierzonych trendach na nią nie wskazuje.
+\end{itemize}
+
+\subsection{Podsumowanie}
+
+\begin{itemize}[leftmargin=*]
+  \item Urządzenie pobudzano składową stałą (\SIrange{-1}{+1}{V}) z nałożonym sinusem
+        (\SI{10}{Hz}--\SI{1}{kHz}, \SIrange{0,1}{1}{V}). Lock-in po całkowitej liczbie okresów daje punkt
+        pracy i admitancję małosygnałową $Y(j\omega)$, ekstrapolowaną do zerowej amplitudy.
+  \item $\mathrm{Re}\,Y>0$ w każdym punkcie pracy, przy każdej częstotliwości i amplitudzie (co najmniej
+        \SI{64}{mS}), nachylenie stałoprądowe jest wszędzie dodatnie, a polaryzacja tylko dodaje
+        konduktancję. Memrystor jest \textbf{lokalnie pasywny} w zmierzonym zakresie, bez wzmocnienia
+        małosygnałowego zasilanego polaryzacją.
+  \item Stan nadaje odpowiedzi charakter reaktancyjny: quasi-indukcyjny przy dodatniej polaryzacji
+        ($\mathrm{Im}\,Y$ do \SI{-112}{mS}) i słabo quasi-pojemnościowy przy umiarkowanej ujemnej, co
+        odpowiada tendencjom typu SET i RESET obu polaryzacji.
+  \item Gdy offset przekracza amplitudę, pętla $i$--$v$ nie jest ściśnięta i pozostaje w jednej ćwiartce.
+        Jej pole równa się $\pi|U_1|^2\,\mathrm{Im}\,Y$ z dokładnością 2\,\% w 99\,\% nagrań, a kierunek
+        obiegu wyznacza znak sprzężenia od stanu.
+  \item Pojedynczy stan z jedną stałą czasową nie opisuje danych. Przy stałym napięciu konduktancja
+        relaksuje przez co najmniej dwie dekady czasu, od milisekund do ponad \SI{0,5}{s}; dopasowana
+        stała czasowa rośnie z oknem obserwacji, relaksacja jest szybsza przy wyższym napięciu, a stan
+        końcowy zależy od napięcia, a nie od sposobu dojścia. Ten rozkład skal czasowych tłumaczy płaską
+        część urojoną admitancji.
+  \item Aby właściwie rozdzielić skale czasowe, kolejne pomiary powinny obejmować gęstszy przemiat
+        częstotliwości, sięgający niższych częstotliwości, przy kilku offsetach, oraz skoki stałego
+        napięcia obu polaryzacji.
+\end{itemize}
 
 \section{Dalsze prace}
 
