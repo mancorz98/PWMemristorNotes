@@ -1,4 +1,9 @@
-\documentclass[11pt, oneside]{article} 
+% !TeX encoding = UTF-8
+% !TeX spellcheck = pl_PL
+% !TeX program = pdflatex
+% acct: 2026-12-23 12:14:46
+
+\documentclass[11pt, oneside]{article}
 \usepackage{amsmath, amsthm, amssymb, wasysym, verbatim, bbm, color, geometry}
 \usepackage{amsfonts}
 \usepackage[utf8]{inputenc}
@@ -25,7 +30,7 @@
 
 \pgfplotsset{compat=1.18}
 \usepackage{bm}
-\sisetup{output-decimal-marker={,}, group-separator={\,}, range-phrase={--}, range-units=single}
+\sisetup{output-decimal-marker={.}, group-separator={\,}, range-phrase={--}, range-units=single} % kropka zamiast przecinka mimo polskiego babla
 
 \tikzstyle{startstop} = [rectangle, rounded corners, 
 minimum width=3cm, 
@@ -187,7 +192,7 @@ fill=green!30]
 
 \section{Układ pomiarowy}
 
-Układ wymusza zadany przebieg napięcia na memrystorze przy prądach do ok.\ \SI{1,5}{A} i mierzy
+Układ wymusza zadany przebieg napięcia na memrystorze przy prądach do ok.\ \SI{1.5}{A} i mierzy
 równocześnie napięcie i prąd próbki. Zastępuje SMU Keithley 2450, którego limit ok.\ \SI{1}{A} był
 osiągany w stanie LRS. Własny układ daje pełną kontrolę nad pomiarem: dowolny kształt wymuszenia
 (sinus, trójkąt, impulsy, przebiegi użytkownika), regulowaną częstotliwość wymuszenia i próbkowania,
@@ -197,7 +202,7 @@ z akwizycją.
 
 \paragraph{Badane próbki.}
 Struktura SLG\,|\,Mo\,|\,CdIn\textsubscript{2}S\textsubscript{4}\,|\,AZO\,|\,Ni-Al, 8 urządzeń na
-podłożu ze wspólnym kontaktem dolnym Mo, pad górny \SI{0,25}{mm^2}; prąd ok.\ \SI{100}{mA} (HRS)
+podłożu ze wspólnym kontaktem dolnym Mo, pad górny \SI{0.25}{mm^2}; prąd ok.\ \SI{100}{mA} (HRS)
 i ok.\ \SI{1}{A} (LRS). CdIn\textsubscript{2}S\textsubscript{4} jest absorberem, stąd planowane
 pomiary przy oświetleniu.
 
@@ -211,12 +216,12 @@ pomiary przy oświetleniu.
 \paragraph{Konstrukcja.}
 \label{sec:ic1}
 Stopień mocy (IC1, rys.~\ref{fig:blok}) to OPA548 w konfiguracji nieodwracającej o wzmocnieniu
-\(G = 1\) i impedancji wejściowej \SI{20}{k\ohm}, z ograniczeniem prądu do ok.\ \SI{1,53}{A}
-(\SI{32,7}{k\ohm} na pinie ILIM), bezpiecznikiem \SI{2}{A} i zasilaniem \SI{\pm 15}{V}; bez obciążenia
-wyjście \(= 0{,}9931 \cdot\) wejście \(-\ \SI{5,1}{mV}\). Napięcie mierzy różnicowo INA128 (U1, \(G=1\),
-błąd wzmocnienia ok.\ 0,02\,\%) na osobnych liniach SENSE. Prąd mierzy się bocznikiem \SI{0,1}{\ohm}
-z INA128 (\SI{0,999}{V/A}) albo, po przełączeniu SW2, transimpedancyjnie na drugim OPA548
-(\SI{-1,005}{V/A}, kontakt Mo na masie wirtualnej). Akwizycję prowadzi ADP3450: generator W1 steruje
+\(G = 1\) i impedancji wejściowej \SI{20}{k\ohm}, z ograniczeniem prądu do ok.\ \SI{1.53}{A}
+(\SI{32.7}{k\ohm} na pinie ILIM), bezpiecznikiem \SI{2}{A} i zasilaniem \SI{\pm 15}{V}; bez obciążenia
+wyjście \(= 0.9931 \cdot\) wejście \(-\ \SI{5.1}{mV}\). Napięcie mierzy różnicowo INA128 (U1, \(G=1\),
+błąd wzmocnienia ok.\ 0.02\,\%) na osobnych liniach SENSE. Prąd mierzy się bocznikiem \SI{0.1}{\ohm}
+z INA128 (\SI{0.999}{V/A}) albo, po przełączeniu SW2, transimpedancyjnie na drugim OPA548
+(\SI{-1.005}{V/A}, kontakt Mo na masie wirtualnej). Akwizycję prowadzi ADP3450: generator W1 steruje
 IC1, a oscyloskop (14 bit, \SI{1}{M\ohm}) rejestruje \(v\) i prąd. Próbkę kontaktuje się dwiema igłami
 na mikromanipulatorach (pomiar dwupunktowy). Płytka \(160 \times \SI{99}{mm}\) ma szerokie polygony
 prądowe, osobne ścieżki pomiarowe i masę w gwiazdę, a OPA548 są na radiatorach.
@@ -227,8 +232,8 @@ przez wzmacniacz, memrystor i bocznik \(R_\mathrm{sh}\). Kanał~1 rejestruje \(v
 liniach SENSE, więc spadki na boczniku i przewodach nie wchodzą do \(v\); kanał~2 rejestruje napięcie
 bocznika wzmocnione \(10\times\), czyli prąd z czułością \SI{1}{V/A}. Rezystancja wyjściowa
 wzmacniacza i bocznik obniżają napięcie na próbce o \(i\,(R_\mathrm{out}+R_\mathrm{sh}) \approx
-i \cdot \SI{0,2}{\ohm}\): przy \(V_\mathrm{set} = \SI{1,5}{V}\) i \SI{0,78}{A} jest
-\(|v| \le \SI{1,35}{V}\). Dlatego wyniki podaje się względem zmierzonego \(v\), a \(V_\mathrm{set}\)
+i \cdot \SI{0.2}{\ohm}\): przy \(V_\mathrm{set} = \SI{1.5}{V}\) i \SI{0.78}{A} jest
+\(|v| \le \SI{1.35}{V}\). Dlatego wyniki podaje się względem zmierzonego \(v\), a \(V_\mathrm{set}\)
 jest tylko etykietą wymuszenia.
 
 \begin{figure}[htbp]
@@ -237,7 +242,7 @@ jest tylko etykietą wymuszenia.
     \draw (0,0) to[sV, l={\shortstack{wzmacniacz\\mocy\\\(V_\mathrm{set}\)}}] (0,5)
           to[R, l={\(R_\mathrm{out}\)}, -*] (3,5)
           to[memristor, l_={DUT}, v^>={\(v\)}, -*] (3,2.5)
-          to[R, l_={\(R_\mathrm{sh}=\SI{0,1}{\ohm}\)}, i>^={\(i\)}, -*] (3,0)
+          to[R, l_={\(R_\mathrm{sh}=\SI{0.1}{\ohm}\)}, i>^={\(i\)}, -*] (3,0)
           -- (0,0);
     \draw (0,0) node[ground]{};
     \draw (3,5) to[short, -o] (8,5) node[right]{\(v^{+}\)};
@@ -259,7 +264,7 @@ jest tylko etykietą wymuszenia.
 \section{Pomiary wielkosygnałowe}
 \label{sec:pomiary}
 
-Wszystkie nagrania pochodzą z jednego urządzenia (\texttt{mem0\_0}); wszystkie wielkości wyznaczono
+Wszystkie rejestracje pochodzą z jednego urządzenia (\texttt{mem0\_0}); wszystkie wielkości wyznaczono
 z danych skalibrowanych.
 
 \subsection{Kalibracja, protokół i przetwarzanie danych}
@@ -268,92 +273,94 @@ z danych skalibrowanych.
 
 Memrystor zastąpiono rezystorem \SI{5}{\ohm} i porównano odczyty płytki (\(\tilde v\), \(v_\mathrm{sh}\))
 z multimetrem w 23 punktach od \SI{-2}{} do \SI{+2}{V}. Dopasowane proste dają poprawki stosowane do
-każdego nagrania:
+każdej rejestracji:
 \begin{equation}
-  v = 0{,}9837\,\tilde v - \SI{1,07}{mV}, \qquad
-  i = 1{,}0010\,\frac{v_\mathrm{sh}}{\SI{1}{V/A}} - \SI{0,083}{mA}.
+  v = 0.9837\,\tilde v - \SI{1.07}{mV}, \qquad
+  i = 1.0010\,\frac{v_\mathrm{sh}}{\SI{1}{V/A}} - \SI{0.083}{mA}.
   \label{eq:kal-v}
 \end{equation}
-Reszty mieszczą się w \SI{\pm 2}{mV} dla \(|v| \le \SI{1}{V}\) (do \SI{7}{mV} przy \SI{\pm 1,9}{V})
-i w \SI{\pm 0,35}{mA} dla prądu.
+Reszty mieszczą się w \SI{\pm 2}{mV} dla \(|v| \le \SI{1}{V}\) (do \SI{7}{mV} przy \SI{\pm 1.9}{V})
+i w \SI{\pm 0.35}{mA} dla prądu.
 
-Wykonano 63 nagrania (50 sinusoidalnych, 13 trójkątnych) jednego dnia, w dwóch sesjach. Sesja~1
-(48 nagrań, ok.\ godzina): amplitudy zadane \SIrange{1,0}{1,5}{V}, częstotliwość zwiększana od
-\SI{0,5}{} do \SI{200}{Hz}. Sesja~2 (15 nagrań, po 10-minutowej przerwie): amplitudy
-\SIrange{0,2}{0,9}{V} przy \SI{1}{Hz} oraz częstotliwości \SIrange{0,5}{10}{Hz} przy \SI{0,5}{V}.
-Część warunków powtórzono. Każde nagranie obejmuje 120 okresów po 1000 próbek.
+Wykonano 63 rejestracje (50 sinusoidalnych, 13 trójkątnych) jednego dnia, w dwóch sesjach. Sesja~1
+(48 rejestracji, ok.\ godzina): amplitudy zadane \SIrange{1.0}{1.5}{V}, częstotliwość zwiększana od
+\SI{0.5}{} do \SI{200}{Hz}. Sesja~2 (15 rejestracji, po 10-minutowej przerwie): amplitudy
+\SIrange{0.2}{0.9}{V} przy \SI{1}{Hz} oraz częstotliwości \SIrange{0.5}{10}{Hz} przy \SI{0.5}{V}.
+Część warunków powtórzono. Każda rejestracja obejmuje 120 okresów po 1000 próbek.
 
-W każdym cyklu wyznacza się: pole pętli \(A = |\oint i\,\mathrm{d}v|\) (metodą trapezów, w watach);
-rezystancje przy małym napięciu \(R_\mathrm{HRS}\) i \(R_\mathrm{LRS}\) z nachylenia \(i(v)\) dla
-\(|v| \le \SI{0,12}{V}\) na obu zboczach (ich stosunek to współczynnik on/off); ściśnięcie pętli
+W każdym cyklu wyznacza się: pole pętli
+\(A = \bigl|\oint_{v>0} i\,\mathrm{d}v\bigr| + \bigl|\oint_{v<0} i\,\mathrm{d}v\bigr|\)
+(metodą trapezów, osobno dla I i III ćwiartki, formalnie w watach); rezystancje przy małym
+napięciu \(R_\mathrm{HRS}\) i \(R_\mathrm{LRS}\) z nachylenia \(i(v)\) dla
+\(|v| \le \SI{0.12}{V}\) na obu zboczach (ich stosunek to współczynnik on/off); ściśnięcie pętli
 \(|i(v{=}0)|/i_\mathrm{max}\) oraz wykładnik przewodzenia, czyli nachylenie \(\log|i|\) względem
-\(\log|v|\) dla \SIrange{0,05}{0,5}{V}. Pierwszy okres jest stanem przejściowym, więc wartości nagrania
+\(\log|v|\) dla \SIrange{0.05}{0.5}{V}. Pierwszy okres jest stanem przejściowym, więc wartości rejestracji
 to mediany lub średnie z cykli 2--120, a ich średnia próbka po próbce to \emph{okres uśredniony}.
 
 \subsection{Wyniki}
 \label{sec:wyniki}
 
 \paragraph{Zachowanie ogólne.}
-Wszystkie 63 nagrania wykazują ściśniętą pętlę histerezy: prąd przy \(v = 0\) wynosi 0,25\,\% prądu
-szczytowego (mediana) i mniej niż 0,65\,\% w każdym nagraniu. Urządzenie jest niskoomowe
-(\SIrange{2,2}{14}{\ohm}, prąd szczytowy do \SI{0,85}{A}), a żadne nagranie nie osiągnęło ograniczenia
-prądu. Mediany wynoszą \(R_\mathrm{LRS} = \SI{3,2}{\ohm}\) (\SIrange{2,2}{4,7}{\ohm}) i
-\(R_\mathrm{HRS} = \SI{5,0}{\ohm}\) (\SIrange{3,2}{13,7}{\ohm}), więc współczynnik on/off jest
-umiarkowany: 1,1--4,2, mediana 1,6. Przełączanie jest stopniowe; skoki prądu występują tylko
+Wszystkie 63 rejestracje wykazują ściśniętą pętlę histerezy: prąd przy \(v = 0\) wynosi 0.25\,\% prądu
+szczytowego (mediana) i mniej niż 0.65\,\% w każdej rejestracji. Urządzenie jest niskoomowe
+(\SIrange{2.2}{14}{\ohm}, prąd szczytowy do \SI{0.85}{A}), a żadna rejestracja nie osiągnęła ograniczenia
+prądu. Mediany wynoszą \(R_\mathrm{LRS} = \SI{3.2}{\ohm}\) (\SIrange{2.2}{4.7}{\ohm}) i
+\(R_\mathrm{HRS} = \SI{5.0}{\ohm}\) (\SIrange{3.2}{13.7}{\ohm}), więc współczynnik on/off jest
+umiarkowany: 1.1--4.2, mediana 1.6. Przełączanie jest stopniowe; skoki prądu występują tylko
 w pierwszym cyklu.
 
 \paragraph{Zależność od amplitudy.}
 Przy \SI{1}{Hz} (rys.~\ref{fig:petle}(a,b)) pole pętli rośnie w przybliżeniu jak
-\(A \propto V_\mathrm{set}^{2,7}\), od \SI{2,6e-4}{W} przy \SI{0,2}{V} do \SI{1,5e-2}{W} przy
-\SI{0,9}{V}, a stany się rozdzielają: \(R_\mathrm{HRS}\) rośnie z \SI{6,2}{} do \SI{9,1}{\ohm},
-\(R_\mathrm{LRS}\) spada z \SI{4,5}{} do \SI{3,7}{\ohm}. Przy \SIrange{1,2}{1,25}{V} on/off osiąga
-4--4,2, a pętle są silnie nieliniowe (gwałtowny wzrost prądu powyżej ok.\ \SI{0,5}{V} i poniżej
-ok.\ \SI{-0,8}{V}) i asymetryczne. Do \SI{0,5}{V} pętla stabilizuje się po pierwszym cyklu; przy
-\SIrange{1,2}{1,5}{V} pierwsze 10--40 cykli to wyraźny stan przejściowy.
+\(A \propto V_\mathrm{set}^{2.7}\), od \SI{2.6e-4}{W} przy \SI{0.2}{V} do \SI{1.5e-2}{W} przy
+\SI{0.9}{V}, a stany się rozdzielają: \(R_\mathrm{HRS}\) rośnie z \SI{6.2}{} do \SI{9.1}{\ohm},
+\(R_\mathrm{LRS}\) spada z \SI{4.5}{} do \SI{3.7}{\ohm}. Przy \SIrange{1.2}{1.25}{V} on/off osiąga
+4--4.2, a pętle są silnie nieliniowe (gwałtowny wzrost prądu powyżej ok.\ \SI{0.5}{V} i poniżej
+ok.\ \SI{-0.8}{V}) i asymetryczne. Do \SI{0.5}{V} pętla stabilizuje się po pierwszym cyklu; przy
+\SIrange{1.2}{1.5}{V} pierwsze 10--40 cykli to wyraźny stan przejściowy.
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.75\linewidth]{report/measurements/figures/loops.png}
   \caption{Pętle \(i\)--\(v\) okresu uśrednionego. (a,b) Sinus \SI{1}{Hz} przy rosnącej amplitudzie.
-    (c) Sinus \SI{1,25}{V} przy częstotliwościach od \SI{1}{} do \SI{100}{Hz}.}
+    (c) Sinus \SI{1.25}{V} przy częstotliwościach od \SI{1}{} do \SI{100}{Hz}.}
   \label{fig:petle}
 \end{figure}
 
 \paragraph{Zależność od częstotliwości.}
-Przy amplitudach \SIrange{1}{1,5}{V} (rys.~\ref{fig:przeglad}) wzrost częstotliwości wygasza pamięć
-przy małym napięciu: on/off spada z 3--4 przy \SIrange{0,5}{2}{Hz} do ok.\ 1,1 przy
+Przy amplitudach \SIrange{1}{1.5}{V} (rys.~\ref{fig:przeglad}) wzrost częstotliwości wygasza pamięć
+przy małym napięciu: on/off spada z 3--4 przy \SIrange{0.5}{2}{Hz} do ok.\ 1.1 przy
 \SIrange{50}{200}{Hz}, głównie przez spadek \(R_\mathrm{HRS}\) z ok.\ \SI{11}{} do \SI{4}{\ohm}.
-Pole pętli jednak nie maleje: rośnie z ok.\ \SI{0,03}{W} przy \SIrange{0,5}{1}{Hz} do
-\SIrange{0,07}{0,1}{W} przy \SIrange{20}{100}{Hz}, a powyżej \SI{5}{Hz} pętle mają niemal ten sam kształt
-z kolanem przy ok.\ \SI{0,55}{V} (rys.~\ref{fig:petle}(c)); spada dopiero przy \SI{200}{Hz}. Przy
-\SI{0,5}{V} zachowanie jest podręcznikowe: pole ma maksimum przy \SIrange{2}{2,5}{Hz} i maleje ku
+Pole pętli jednak nie maleje: rośnie z ok.\ \SI{0.03}{W} przy \SIrange{0.5}{1}{Hz} do
+\SIrange{0.07}{0.1}{W} przy \SIrange{20}{100}{Hz}, a powyżej \SI{5}{Hz} pętle mają niemal ten sam kształt
+z kolanem przy ok.\ \SI{0.55}{V} (rys.~\ref{fig:petle}(c)); spada dopiero przy \SI{200}{Hz}. Przy
+\SI{0.5}{V} zachowanie jest podręcznikowe: pole ma maksimum przy \SIrange{2}{2.5}{Hz} i maleje ku
 \SI{10}{Hz}. Przy dużych amplitudach histereza powstaje więc przy dużym napięciu, co wskazuje na drugi,
 szybszy mechanizm, np.\ grzanie Joule'a obszaru przewodzącego.
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.8\linewidth]{report/measurements/figures/overview.png}
-  \caption{Podsumowanie 63 nagrań. Góra: średnie pole pętli względem częstotliwości i amplitudy oraz
+  \caption{Podsumowanie 63 rejestracji. Góra: średnie pole pętli względem częstotliwości i amplitudy oraz
     stosunek pola pierwszego cyklu do ustalonego. Dół: HRS/LRS względem amplitudy, on/off względem
-    częstotliwości i HRS/LRS w kolejności nagrań. Pełne znaczniki: sinus; puste: trójkąt.}
+    częstotliwości i HRS/LRS w kolejności rejestracji. Pełne znaczniki: sinus; puste: trójkąt.}
   \label{fig:przeglad}
 \end{figure}
 
 \paragraph{Stany przejściowe i historia.}
-Stosunek pola pierwszego cyklu do pola ustalonego wynosi 0,09--8,9 (mediana 0,74). Przy \SI{1,5}{V}
+Stosunek pola pierwszego cyklu do pola ustalonego wynosi 0.09--8.9 (mediana 0.74). Przy \SI{1.5}{V}
 i \SI{1}{Hz} ustalenie trwa ok.\ 60 cykli, a przy \SI{20}{Hz} pole maleje przez wszystkie 120 cykli.
 Urządzenie dryfuje też w trakcie sesji: \(R_\mathrm{HRS}\) wynosiło \SIrange{10}{14}{\ohm} w pierwszych
-nagraniach, \SIrange{4}{5}{\ohm} przy wyższych częstotliwościach i \SIrange{5}{9}{\ohm} w sesji~2,
+rejestracjach, \SIrange{4}{5}{\ohm} przy wyższych częstotliwościach i \SIrange{5}{9}{\ohm} w sesji~2,
 a powtórzenia w identycznych warunkach różnią się polem o ok.\ 10\,\%. Część zmienności wynika więc
 z historii urządzenia, a nie tylko z wymuszenia.
 
 \paragraph{Mechanizm przewodzenia.}
 Na osiach logarytmicznych obie gałęzie przy małym napięciu mają nachylenie bliskie jedności (mediana
-1,09 i 1,16 dla obu polaryzacji), a przy wyższym napięciu gałąź HRS stromieje do ok.\ 2. Z trzech praw
+1.09 i 1.16 dla obu polaryzacji), a przy wyższym napięciu gałąź HRS stromieje do ok.\ 2. Z trzech praw
 (dioda \(\ln i \propto v\), Schottky \(\ln i \propto \sqrt{v}\), potęgowe \(i \propto v^{k}\)) prawo
 potęgowe pasuje najlepiej w 189 z 252 gałęzi, Schottky'ego w 57, a dioda w 6, przy czym wymagałaby
-idealności 7--19. Współczynnik prostowania przy \SI{\pm 0,15}{V} zależy od kierunku zbocza (mediany 0,53
-i 1,27), czego statyczny kontakt prostujący by nie dał. Dane nie wskazują więc na dominującą statyczną
+idealności 7--19. Współczynnik prostowania przy \SI{\pm 0.15}{V} zależy od kierunku zbocza (mediany 0.53
+i 1.27), czego statyczny kontakt prostujący by nie dał. Dane nie wskazują więc na dominującą statyczną
 barierę Schottky'ego; jeśli bariera istnieje, jest modulowana przez stan memrystora.
 
 
@@ -400,7 +407,7 @@ z rezystancją szeregową \(R_\mathrm{s}\), upływnością \(G_\mathrm{p}\) i ul
 
 \begin{table}[htbp]
   \centering
-  \caption{Modele kandydujące. „Param.'' to liczba parametrów łącznie z siecią cieplną; każde nagranie
+  \caption{Modele kandydujące. „Param.'' to liczba parametrów łącznie z siecią cieplną; każda rejestracja
     ma dodatkowo jeden dopasowywany stan początkowy. Polaryzacja urządzenia względem konwencji JART nie
     jest znana, więc JART dopasowano też z odwróconym napięciem (JART1b\_flipped).}
   \label{tab:modele}
@@ -422,10 +429,10 @@ z rezystancją szeregową \(R_\mathrm{s}\), upływnością \(G_\mathrm{p}\) i ul
 \subsection{Procedura dopasowania}
 \label{sec:procedura}
 
-Zmierzone \(v(t)\) (interpolowane liniowo, zdziesiątkowane do 100 próbek na okres) jest wejściem
+Zmierzone \(v(t)\) (interpolowane liniowo, ograniczone do 100 próbek na okres) jest wejściem
 symulacji, a prąd modelu \(\hat\imath(t)\) porównuje się ze zmierzonym \(i(t)\). Bocznik
-i \(R_\mathrm{out}\) leżą poza mierzonym napięciem, a rezystancje szeregowe wewnątrz urządzenia są
-częścią modelu. Równania są sztywne, więc całkuje się je metodą Rosenbrocka Rodas5P (Julia,
+oraz \(R_\mathrm{out}\) leżą poza mierzonym napięciem, a rezystancje szeregowe wewnątrz urządzenia są
+częścią modelu. Ze względu na sztywność równań, zastosowano metodę całkowania Rosenbrocka Rodas5P (Julia,
 DifferentialEquations.jl); uwikłany prąd memdiody i podział napięcia w JART dodaje się jako stan
 algebraiczny i rozwiązuje półjawny układ DAE o indeksie~1. W optymalizacji krok jest stały (połowa
 okresu próbkowania), co czyni stratę gładką; po dopasowaniu rozwiązanie przelicza się z krokiem
@@ -433,8 +440,8 @@ adaptacyjnym (tolerancja \(10^{-7}\)) i dopasowanie uznaje za \emph{wiarygodne} 
 rozwiązania różnią się o mniej niż 1\,\% rms.
 
 Parametry szukane są w fizycznych granicach (parametry skali logarytmicznie), odwzorowanych na
-hipersześcian jednostkowy; każde nagranie ma własny stan początkowy \(s\in[0,1]\). Dla zbioru \(F\)
-nagrań minimalizuje się
+hipersześcian jednostkowy; każda rejestracja ma własny stan początkowy \(s\in[0,1]\). Dla zbioru \(F\)
+rejestracji minimalizuje się
 \begin{equation}
   \mathcal{L} = \frac{1}{F}\sum_{f=1}^{F}\left[
     \frac{1}{N_f}\sum_{k}\min\!\left(\frac{(\hat\imath_k - i_k)^2}{\mathrm{rms}(i)^2},\,10\right)
@@ -445,9 +452,9 @@ nagrań minimalizuje się
 gdzie drugi człon porównuje pola pętli w kolejnych cyklach i zapobiega spłaszczaniu histerezy.
 Przeszukiwanie globalne adaptacyjną ewolucją różnicową (BlackBoxOptim, start z parametrów
 literaturowych) poprzedza doprecyzowanie L-BFGS z ograniczeniami (Optim.jl). Zastosowano trzy
-strategie: (i)~pojedyncze nagranie, dopasowanie do cykli 1--20 i walidacja na 120; (ii)~okres
-uśredniony pojedynczego nagrania, powtórzony sześciokrotnie z oceną ostatniego powtórzenia;
-(iii)~wspólne parametry dla 17 zbiorów po 7--10 nagrań (7 zbiorów kolejnych, 10 losowych).
+strategie: (i)~pojedyncza rejestracja, dopasowanie do cykli 1--20 i walidacja na 120; (ii)~okres
+uśredniony pojedynczej rejestracji, powtórzony sześciokrotnie z oceną ostatniego powtórzenia;
+(iii)~wspólne parametry dla 17 zbiorów po 7--10 rejestracji (7 zbiorów kolejnych, 10 losowych).
 
 \subsection{Wyniki}
 \label{sec:model-wyniki}
@@ -455,25 +462,25 @@ uśredniony pojedynczego nagrania, powtórzony sześciokrotnie z oceną ostatnie
 \begin{table}[htbp]
   \centering
   \caption{Jakość dopasowania (mediany z dopasowań wiarygodnych). NRMSE: błąd skuteczny prądu względem
-    wartości skutecznej prądu; \(\varepsilon_A\): względny błąd pola pętli; „najl.'': liczba nagrań,
+    wartości skutecznej prądu; \(\varepsilon_A\): względny błąd pola pętli; „najl.'': liczba rejestracji,
     na których model ma najmniejszą stratę. Zbiory: końcowa strata dla zbiorów kolejnych i losowych,
     w nawiasie liczba dopasowań wiarygodnych.}
   \label{tab:model-wyniki}
   \small
   \begin{tabular}{l ccc ccc cc}
     \toprule
-    & \multicolumn{3}{c}{Nagranie, 120 cykli} & \multicolumn{3}{c}{Nagranie, okres uśr.}
+    & \multicolumn{3}{c}{Rejestracja, 120 cykli} & \multicolumn{3}{c}{Rejestracja, okres uśr.}
     & \multicolumn{2}{c}{Zbiory: strata (wiaryg.)} \\
     \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-9}
     Model & wiaryg. & NRMSE & \(\varepsilon_A\) & wiaryg. & NRMSE & najl. & kol.\ (z 7) & los.\ (z 10) \\
     \midrule
-    Memdioda        & 61 & 0,074 & 0,11 & 59 & \textbf{0,037} & \textbf{38} & \textbf{0,021} (7) & \textbf{0,055} (9) \\
-    Yakopcic        & 61 & 0,082 & 0,13 & 61 & 0,044 & 14 & 0,033 (4) & 0,076 (2) \\
-    GMMS            & 57 & 0,096 & 0,07 & 63 & 0,063 & 4  & 0,046 (5) & 0,121 (0) \\
-    Generic         & 61 & 0,125 & 0,19 & 58 & 0,053 & 4  & 0,081 (6) & 0,132 (9) \\
-    JART1b          & 41 & 0,107 & 0,09 & 42 & 0,090 & 2  & 0,042 (3) & 0,122 (0) \\
-    JART1b\_flipped & 32 & 0,069 & 0,09 & 34 & 0,059 & 1  & 0,046 (1) & 0,128 (0) \\
-    Stanford        & 18 & 0,201 & 0,17 & 55 & 0,095 & 0  & 0,076 (3) & 0,099 (0) \\
+    Memdioda        & 61 & 0.074 & 0.11 & 59 & \textbf{0.037} & \textbf{38} & \textbf{0.021} (7) & \textbf{0.055} (9) \\
+    Yakopcic        & 61 & 0.082 & 0.13 & 61 & 0.044 & 14 & 0.033 (4) & 0.076 (2) \\
+    GMMS            & 57 & 0.096 & 0.07 & 63 & 0.063 & 4  & 0.046 (5) & 0.121 (0) \\
+    Generic         & 61 & 0.125 & 0.19 & 58 & 0.053 & 4  & 0.081 (6) & 0.132 (9) \\
+    JART1b          & 41 & 0.107 & 0.09 & 42 & 0.090 & 2  & 0.042 (3) & 0.122 (0) \\
+    JART1b\_flipped & 32 & 0.069 & 0.09 & 34 & 0.059 & 1  & 0.046 (1) & 0.128 (0) \\
+    Stanford        & 18 & 0.201 & 0.17 & 55 & 0.095 & 0  & 0.076 (3) & 0.099 (0) \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -482,13 +489,13 @@ uśredniony pojedynczego nagrania, powtórzony sześciokrotnie z oceną ostatnie
 Memdioda, Yakopcic, GMMS i Generic całkują się niezawodnie (tab.~\ref{tab:model-wyniki}). W modelu
 Stanford wiarygodnych jest tylko 18 z 63 dopasowań 120-cyklowych, a w JART od połowy do dwóch trzecich.
 Modele te opracowano dla nanometrowych filamentów tlenkowych; dopasowane do milimetrowego urządzenia
-z prądami do \SI{0,85}{A} trafiają w numerycznie sztywne obszary przestrzeni parametrów.
+z prądami do \SI{0.85}{A} trafiają w numerycznie sztywne obszary przestrzeni parametrów.
 
-\paragraph{Pętle ustalone i długie nagrania.}
+\paragraph{Pętle ustalone i długie rejestracje.}
 Dopasowany do okresu uśrednionego, każdy model dobrze odtwarza pole pętli (mediana błędu
-0,1--0,3\,\%, rys.~\ref{fig:bledy}); różnicuje je błąd prądu, najmniejszy dla memdiody (mediana NRMSE
-0,037, najlepsza na 38 z 63 nagrań) i modelu Yakopcica (0,044). Przy dużej amplitudzie modele różnią się
-głównie w obszarze gwałtownego wzrostu prądu przy \SIrange{0,5}{0,7}{V} (rys.~\ref{fig:przyklady}).
+0.1--0.3\,\%, rys.~\ref{fig:bledy}); różnicuje je błąd prądu, najmniejszy dla memdiody (mediana NRMSE
+0.037, najlepsza na 38 z 63 rejestracji) i modelu Yakopcica (0.044). Przy dużej amplitudzie modele różnią się
+głównie w obszarze gwałtownego wzrostu prądu przy \SIrange{0.5}{0.7}{V} (rys.~\ref{fig:przyklady}).
 Dopasowane do cykli 1--20 i symulowane przez 120, modele przewidują prąd z błędem 7--13\,\%, ale pole
 pętli z błędem 7--19\,\%: odtwarzają stan przejściowy w oknie dopasowania, po czym ustalają się, podczas
 gdy zmierzona pętla poszerza się powoli przez kolejne 100 cykli. Tej powolnej ewolucji nie oddaje żaden
@@ -498,24 +505,24 @@ model z pojedynczą zmienną pamięci.
   \centering
   \includegraphics[width=0.75\linewidth]{report/fitting/figures/fit_examples.pdf}
   \caption{Zmierzony okres uśredniony (czarny) i pętle ustalone memdiody, modelu Yakopcica i GMMS,
-    dopasowanych do okresu uśrednionego danego nagrania.}
+    dopasowanych do okresu uśrednionego danej rejestracji.}
   \label{fig:przyklady}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.7\linewidth]{report/fitting/figures/errors.pdf}
-  \caption{Błąd prądu (lewo) i pola pętli (prawo) wiarygodnych dopasowań dla 63 nagrań. Niebieski:
+  \caption{Błąd prądu (lewo) i pola pętli (prawo) wiarygodnych dopasowań dla 63 rejestracji. Niebieski:
     dopasowanie do cykli 1--20, ocena na 120 cyklach; zielony: dopasowanie do okresu uśrednionego.}
   \label{fig:bledy}
 \end{figure}
 
 \paragraph{Wspólne parametry i identyfikowalność.}
-Przy jednym zestawie parametrów dla wielu nagrań różnice rosną: memdioda jako jedyna jest wiarygodna
+Przy jednym zestawie parametrów dla wielu rejestracji różnice rosną: memdioda jako jedyna jest wiarygodna
 niemal na każdym zbiorze (16 z 17) i jest najlepsza na 13 z 16 zbiorów z jakimkolwiek wiarygodnym
-dopasowaniem. Zbiory nagrań kolejnych dopasowuje się 2--3 razy lepiej niż losowe, co jest zgodne
+dopasowaniem. Zbiory kolejnych rejestracji dopasowuje się 2--3 razy lepiej niż losowe, co jest zgodne
 z dryfem urządzenia. Dane dobrze wyznaczają tylko rezystancję szeregową \(R_\mathrm{s}\approx\SI{2}{\ohm}\)
-(rozrzut 0,1 dekady) i rezystancję cieplną \(R_\mathrm{fs}\approx\SI{e2}{K/W}\) (0,4 dekady); pozostałe
+(rozrzut 0.1 dekady) i rezystancję cieplną \(R_\mathrm{fs}\approx\SI{e2}{K/W}\) (0.4 dekady); pozostałe
 parametry rozrzucają się na dużej części zakresu, bo dane ograniczają ich kombinacje, a etykiety stanów
 bywają zamienione (\(I_\mathrm{off}>I_\mathrm{on}\)). Parametrów przełączania nie należy więc
 interpretować fizycznie, a zestaw trzeba stosować w całości.
@@ -524,12 +531,12 @@ interpretować fizycznie, a zestaw trzeba stosować w całości.
 
 Tab.~\ref{tab:projekt} zestawia wielkości wyznaczone wiarygodnie. Rezystancja szeregowa ok.\ \SI{2}{\ohm}
 nie przełącza się, a obszar przełączający odpowiada tylko za resztę zmierzonej rezystancji. Całkowita
-rezystancja cieplna \(R_\mathrm{fs}+R_\mathrm{sa}\approx\SI{115}{K/W}\) daje przy ok.\ \SI{0,5}{W}
-(\SI{1,5}{V}) nagrzanie o ok.\ \SI{60}{K}, a warstwa reaguje w ciągu milisekund. Do symulacji obwodów
+rezystancja cieplna \(R_\mathrm{fs}+R_\mathrm{sa}\approx\SI{115}{K/W}\) daje przy ok.\ \SI{0.5}{W}
+(\SI{1.5}{V}) nagrzanie o ok.\ \SI{60}{K}, a warstwa reaguje w ciągu milisekund. Do symulacji obwodów
 zalecamy kompletny zestaw z jednego dopasowania (tab.~\ref{tab:zestaw}; losowy zbiór nr~4,
-\SIrange{0,5}{100}{Hz}, \SIrange{0,5}{1,5}{V}, strata 0,021, mediana błędu prądu 11\,\%), a nie mieszankę
-median, bo parametry są skorelowane. Zestaw jest ważny dla \(|v|\le\SI{1,35}{V}\),
-\SIrange{0,5}{200}{Hz} i temperatury pokojowej i opisuje pętlę ustaloną, bez stanu przejściowego
+\SIrange{0.5}{100}{Hz}, \SIrange{0.5}{1.5}{V}, strata 0.021, mediana błędu prądu 11\,\%), a nie mieszankę
+median, bo parametry są skorelowane. Zestaw jest ważny dla \(|v|\le\SI{1.35}{V}\),
+\SIrange{0.5}{200}{Hz} i temperatury pokojowej i opisuje pętlę ustaloną, bez stanu przejściowego
 pierwszego cyklu i powolnego dryfu.
 
 \begin{table}[htbp]
@@ -542,14 +549,14 @@ pierwszego cyklu i powolnego dryfu.
     \toprule
     Wielkość & Wartość & Źródło \\
     \midrule
-    Rezystancja szeregowa \(R_\mathrm{s}\) & \SI{2,0}{\ohm} (rozrzut 0,1 dekady) & dopasowanie \\
-    Rezystancja LRS / HRS przy małym napięciu & \SIrange{2,2}{4,7}{\ohm} / \SIrange{3,2}{14}{\ohm} & pomiar \\
-    Współczynnik on/off & 1,1--4,2 (mediana 1,6) & pomiar \\
-    Napięcie RESET \(V_\mathrm{R}\) & \SI{-0,95}{V} (rozrzut \SI{0,4}{V}) & dopasowanie \\
+    Rezystancja szeregowa \(R_\mathrm{s}\) & \SI{2.0}{\ohm} (rozrzut 0.1 dekady) & dopasowanie \\
+    Rezystancja LRS / HRS przy małym napięciu & \SIrange{2.2}{4.7}{\ohm} / \SIrange{3.2}{14}{\ohm} & pomiar \\
+    Współczynnik on/off & 1.1--4.2 (mediana 1.6) & pomiar \\
+    Napięcie RESET \(V_\mathrm{R}\) & \SI{-0.95}{V} (rozrzut \SI{0.4}{V}) & dopasowanie \\
     Rezystancja cieplna \(R_\mathrm{fs}\) / \(R_\mathrm{sa}\) & \SI{95}{} / \SI{23}{K/W} & dopasowanie \\
-    Stała czasowa cieplna warstwy \(\tau_\mathrm{f}\) & \SI{3,6}{ms} (zakres \SIrange{1}{150}{ms}) & dopasowanie \\
-    Samonagrzewanie przy \SI{1,5}{V} (ok.\ \SI{0,5}{W}) & ok.\ \SI{60}{K} & dopasowanie + pomiar \\
-    Prąd szczytowy, napięcie szczytowe & \SI{0,85}{A}, \SI{1,35}{V} & pomiar \\
+    Stała czasowa cieplna warstwy \(\tau_\mathrm{f}\) & \SI{3.6}{ms} (zakres \SIrange{1}{150}{ms}) & dopasowanie \\
+    Samonagrzewanie przy \SI{1.5}{V} (ok.\ \SI{0.5}{W}) & ok.\ \SI{60}{K} & dopasowanie + pomiar \\
+    Prąd szczytowy, napięcie szczytowe & \SI{0.85}{A}, \SI{1.35}{V} & pomiar \\
     Użyteczny zakres częstotliwości pamięci & do ok.\ \SIrange{10}{50}{Hz} & pomiar \\
     \bottomrule
   \end{tabular}
@@ -565,16 +572,16 @@ pierwszego cyklu i powolnego dryfu.
     \toprule
     \multicolumn{2}{l}{Równanie prądu} & \multicolumn{2}{l}{Dynamika stanu} & \multicolumn{2}{l}{Sieć cieplna} \\
     \midrule
-    \(I_\mathrm{on}\)  & \SI{0,0844}{A} & \(\tau_\mathrm{S0}\) & \SI{203}{s} & \(C_\mathrm{f}\) & \SI{50}{\micro J/K} \\
-    \(I_\mathrm{off}\) & \SI{0,243}{A} & \(\eta_\mathrm{S}\) & \SI{15,4}{V^{-1}} & \(R_\mathrm{fs}\) & \SI{71,5}{K/W} \\
-    \(\alpha\)         & \SI{1,65}{V^{-1}} & \(V_\mathrm{S}\) & \SI{1,93}{V} & \(C_\mathrm{s}\) & \SI{10}{mJ/K}\(^{*}\) \\
-    \(R_\mathrm{s}\)   & \SI{1,97}{\ohm} & \(\tau_\mathrm{R0}\) & \SI{0,166}{s} & \(R_\mathrm{sa}\) & \SI{23,0}{K/W} \\
-    \(G_\mathrm{p}\)   & \SI{1,43}{mS} & \(\eta_\mathrm{R}\) & \SI{5,45}{V^{-1}} & \(T_0\) & \SI{298}{K} \\
-    \(E_\mathrm{a,I}\) & \SI{1,00}{eV}\(^{*}\) & \(V_\mathrm{R}\) & \SI{-1,27}{V} & & \\
-                     & & \(\gamma\) & 0,360 & & \\
-                     & & \(\tau_\mathrm{rel0}\) & \SI{21,6}{s} & & \\
-                     & & \(\lambda_\mathrm{eq}\) & 0,541 & & \\
-                     & & \(E_\mathrm{a,ion}\) & \SI{0,490}{eV} & & \\
+    \(I_\mathrm{on}\)  & \SI{0.0844}{A} & \(\tau_\mathrm{S0}\) & \SI{203}{s} & \(C_\mathrm{f}\) & \SI{50}{\micro J/K} \\
+    \(I_\mathrm{off}\) & \SI{0.243}{A} & \(\eta_\mathrm{S}\) & \SI{15.4}{V^{-1}} & \(R_\mathrm{fs}\) & \SI{71.5}{K/W} \\
+    \(\alpha\)         & \SI{1.65}{V^{-1}} & \(V_\mathrm{S}\) & \SI{1.93}{V} & \(C_\mathrm{s}\) & \SI{10}{mJ/K}\(^{*}\) \\
+    \(R_\mathrm{s}\)   & \SI{1.97}{\ohm} & \(\tau_\mathrm{R0}\) & \SI{0.166}{s} & \(R_\mathrm{sa}\) & \SI{23.0}{K/W} \\
+    \(G_\mathrm{p}\)   & \SI{1.43}{mS} & \(\eta_\mathrm{R}\) & \SI{5.45}{V^{-1}} & \(T_0\) & \SI{298}{K} \\
+    \(E_\mathrm{a,I}\) & \SI{1.00}{eV}\(^{*}\) & \(V_\mathrm{R}\) & \SI{-1.27}{V} & & \\
+                     & & \(\gamma\) & 0.360 & & \\
+                     & & \(\tau_\mathrm{rel0}\) & \SI{21.6}{s} & & \\
+                     & & \(\lambda_\mathrm{eq}\) & 0.541 & & \\
+                     & & \(E_\mathrm{a,ion}\) & \SI{0.490}{eV} & & \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -585,7 +592,7 @@ pierwszego cyklu i powolnego dryfu.
 
 Sekcja sprawdza, czy memrystor jest \emph{lokalnie aktywny}, tj.\ czy może wzmacniać mały sygnał wokół
 stałoprądowego punktu pracy kosztem energii polaryzacji. Próbkę pobudzano składową stałą z nałożonym
-sinusem i wyznaczano punkt pracy oraz admitancję małosygnałową \(Y(j\omega)\); nagrania z odcinkami
+sinusem i wyznaczano punkt pracy oraz admitancję małosygnałową \(Y(j\omega)\); rejestracje z odcinkami
 stałego napięcia pokazują ponadto relaksację stanu w czasie.
 
 \subsection{Podstawy}
@@ -601,7 +608,7 @@ Dla układu memrystywnego pierwszego rzędu~\cite{chua1976} \(i = G(x, v)\,v\),
   \mathrm{Im}\,Y = -\frac{\Delta G\,\omega\tau}{1+\omega^2\tau^2},
   \label{eq:ss-onepole}
 \end{equation}
-z \(\tau = -(\partial f/\partial x)^{-1}\). Przy wysokiej częstotliwości stan nie nadąża i \(Y\to G\),
+z \(\tau = -(\partial f/\partial x)^{-1}\). Przy wysokiej częstotliwości  \(Y\to G\),
 przy niskiej \(Y\to G+\Delta G = \mathrm{d}I_0/\mathrm{d}V_0\). Dla \(\Delta G>0\) prąd opóźnia się
 względem napięcia (\(\mathrm{Im}\,Y<0\), zachowanie \emph{quasi-indukcyjne}), a dla \(\Delta G<0\)
 wyprzedza je (\emph{quasi-pojemnościowe}); charakter reaktancyjny wytwarza sam stan, bez magazynowania
@@ -613,8 +620,7 @@ energii. Według Chuy~\cite{chua2005,chua2013} układ o stabilnej odpowiedzi jes
 a \emph{lokalnie aktywny}, jeśli \(\mathrm{Re}\,Y<0\) dla pewnej częstotliwości; ujemna rezystancja
 różniczkowa to przypadek \(\omega\to0\).
 
-Relacja \(i=G(x,v)\,v\) wymusza \(i=0\) przy \(v=0\) i tylko dlatego pętla memrystora jest ściśnięta.
-Gdy składowa stała utrzymuje napięcie po jednej stronie zera, pętla otwiera się i pozostaje w jednej
+Relacja \(i=G(x,v)\,v\) wymusza \(i=0\) przy \(v=0\). Gdy składowa stała utrzymuje napięcie po jednej stronie zera, pętla otwiera się i pozostaje w jednej
 ćwiartce, a dla \(v = V_0 + |U_1|\cos\omega t\) jej pole wynika wprost z admitancji:
 \begin{equation}
   \oint i\,\mathrm{d}v = \pi\,|U_1|^2\,\mathrm{Im}\,Y(j\omega).
@@ -624,24 +630,24 @@ Gdy składowa stała utrzymuje napięcie po jednej stronie zera, pętla otwiera 
 \subsection{Pomiary i przetwarzanie danych}
 \label{sec:ss-dane}
 
-Użyto tego samego memrystora, płytki i kalibracji co w rozdz.~\ref{sec:pomiary}; każde nagranie ma
-120 okresów po 1000 próbek. \textbf{Siatka polaryzacji} (247 nagrań): offset od \SI{-1}{} do
-\SI{+1}{V} co \SI{0,25}{V}, sinus \SI{10}{}, \SI{100}{} i \SI{1000}{Hz}, amplitudy zadane
-\SIrange{0,1}{0,9}{V}. \textbf{Seria bez offsetu} (54 nagrania, ok.\ trzy godziny wcześniej): sinus
-\SIrange{1}{200}{Hz}, \SIrange{0,25}{1,5}{V}. \textbf{Seria rampowa} (39 nagrań): w każdym okresie
+Użyto tego samego memrystora, płytki i kalibracji co w rozdz.~\ref{sec:pomiary}; każda rejestracja ma
+120 okresów po 1000 próbek. \textbf{Siatka polaryzacji} (247 rejestracji): offset od \SI{-1}{} do
+\SI{+1}{V} co \SI{0.25}{V}, sinus \SI{10}{}, \SI{100}{} i \SI{1000}{Hz}, amplitudy zadane
+\SIrange{0.1}{0.9}{V}. \textbf{Seria bez offsetu} (54 rejestracje, ok.\ trzy godziny wcześniej): sinus
+\SIrange{1}{200}{Hz}, \SIrange{0.25}{1.5}{V}. \textbf{Seria rampowa} (39 rejestracji): w każdym okresie
 napięcie zmienia się liniowo między \(-A\) a \(+A\) przez połowę okresu i jest utrzymywane na \(+A\)
 przez drugą połowę (narastanie przed podtrzymaniem w RampUp, skok na \(+A\) w RampDown);
-\(A = \SI{0,25}{}\) i \SI{0,5}{V} przy \SIrange{1}{200}{Hz} oraz \SI{0,75}{V} przy \SIrange{1}{2}{Hz}.
-Ustawianie offsetu akwizycji nie dodaje błędu: we wszystkich nagraniach przechodzących przez zero
-prąd przy \(v=0\) mieści się w \SI{\pm 0,25}{mA}.
+\(A = \SI{0.25}{}\) i \SI{0.5}{V} przy \SIrange{1}{200}{Hz} oraz \SI{0.75}{V} przy \SIrange{1}{2}{Hz}.
+Ustawianie offsetu akwizycji nie dodaje błędu: we wszystkich rejestracjach przechodzących przez zero
+prąd przy \(v=0\) mieści się w \SI{\pm 0.25}{mA}.
 
 Po odrzuceniu pierwszego okresu lock-in po całkowitej liczbie okresów daje punkt pracy \((V_0, I_0)\)
 i zespolone amplitudy harmonicznych \(U_k\), \(I_k\); admitancja to \(Y=I_1/U_1\) ze zmierzonym \(U_1\),
-a \(|I_2|/|I_1|\) mierzy nieliniowość. Wykluczono 34 nagrania na ograniczeniu \SI{1}{A} oraz trzy
-ostatnie, w których urządzenie przestało przewodzić; zostaje 210 nagrań siatki. Dla każdej polaryzacji
+a \(|I_2|/|I_1|\) mierzy nieliniowość. Wykluczono 34 rejestracje na ograniczeniu \SI{1}{A} oraz trzy
+ostatnie, w których urządzenie przestało przewodzić; zostaje 210 rejestracji siatki. Dla każdej polaryzacji
 i częstotliwości admitancję ekstrapoluje się do zerowej amplitudy, \(Y(|U_1|)=Y_0+c\,|U_1|^2\)
-(\(|U_1|\le\SI{0,45}{V}\)), a do trzech wartości \(Y_0(j\omega)\) dopasowuje się
-wzór~\eqref{eq:ss-onepole} z \(\tau\) ograniczonym do \SI{16}{\micro s}--\SI{160}{ms}. W nagraniach
+(\(|U_1|\le\SI{0.45}{V}\)), a do trzech wartości \(Y_0(j\omega)\) dopasowuje się
+wzór~\eqref{eq:ss-onepole} z \(\tau\) ograniczonym do \SI{16}{\micro s}--\SI{160}{ms}. W rejestracjach
 rampowych stan śledzi się przez konduktancję cięciwową \(G(t)=i/v\) w czasie podtrzymania, dopasowaną
 funkcją \(G_\infty-\Delta G\,e^{-t/\tau}\) oraz rozciągniętą \(G_\infty-\Delta G\,e^{-(t/\tau_\beta)^\beta}\).
 
@@ -651,14 +657,14 @@ funkcją \(G_\infty-\Delta G\,e^{-t/\tau}\) oraz rozciągniętą \(G_\infty-\Del
 \paragraph{Lokalna pasywność.}
 Charakterystyka stałoprądowa jest monotoniczna (nachylenie co najmniej \SI{85}{mS}), a
 \(\mathrm{Re}\,Y\) jest dodatnie dla każdej polaryzacji, częstotliwości i amplitudy (rys.~\ref{fig:ss-polaryzacja},
-tab.~\ref{tab:ss-y}); żadne z 357 nagrań sinusoidalnych nie ma \(\mathrm{Re}\,Y<0\). Najmniejsza wartość
+tab.~\ref{tab:ss-y}); żadna z 357 rejestracji sinusoidalnych nie ma \(\mathrm{Re}\,Y<0\). Najmniejsza wartość
 to \SI{64}{mS} przy \(V_0=0\) i \SI{1}{kHz}, a \(\mathrm{Re}\,Y\) rośnie z \(|V_0|\) do ok.\ \SI{1}{S}
-przy \SI{+0,87}{V}, więc polaryzacja zawsze dodaje konduktancję
+przy \SI{+0.87}{V}, więc polaryzacja zawsze dodaje konduktancję
 (\(\mathrm{Re}[Y(V_0)-Y(0)]\geq\SI{18}{mS}\)). Urządzenie jest więc \textbf{lokalnie pasywne we
-wszystkich zmierzonych punktach pracy}, od \SI{-0,9}{} do \SI{+0,87}{V} i od \SI{10}{Hz} do
+wszystkich zmierzonych punktach pracy}, od \SI{-0.9}{} do \SI{+0.87}{V} i od \SI{10}{Hz} do
 \SI{1}{kHz}. Przy \(V_0=0\) odpowiedź jest silnie nieliniowa (druga harmoniczna 22--28\,\% podstawowej
 nawet przy najmniejszej amplitudzie), stąd ekstrapolacja do zerowej amplitudy. Przy większych
-amplitudach \(\mathrm{Re}\,Y\) zmienia się nawet czterokrotnie (między \SI{0}{} a \SI{+0,5}{V}), przy
+amplitudach \(\mathrm{Re}\,Y\) zmienia się nawet czterokrotnie (między \SI{0}{} a \SI{+0.5}{V}), przy
 ujemnej polaryzacji czasem skokowo, co oznacza przełączenie stanu w trakcie serii; zawsze pozostaje
 jednak dodatnie.
 
@@ -682,15 +688,15 @@ jednak dodatnie.
     \cmidrule(lr){2-4}\cmidrule(lr){5-7}
     $V_0$ [V] & 10\,Hz & 100\,Hz & 1\,kHz & 10\,Hz & 100\,Hz & 1\,kHz \\
     \midrule
-    $-0{,}94$ & 609 & 869 & 649 & $-119{,}6$ & $-207{,}8$ & $-3{,}4$ \\
-    $-0{,}72$ & 461 & 527 & 489 & $12{,}6$ & $9{,}6$ & $-6{,}8$ \\
-    $-0{,}48$ & 351 & 360 & 384 & $11{,}1$ & $2{,}4$ & $-2{,}6$ \\
-    $-0{,}24$ & 225 & 219 & 214 & $9{,}2$ & $2{,}5$ & $-0{,}3$ \\
-    $0{,}00$ & 124 & 102 & 64 & $1{,}6$ & $0{,}6$ & $0{,}1$ \\
-    $+0{,}23$ & 215 & 157 & 82 & $-51{,}6$ & $-17{,}5$ & $-5{,}5$ \\
-    $+0{,}45$ & 531 & 381 & 263 & $-111{,}5$ & $-56{,}6$ & $-20{,}4$ \\
-    $+0{,}67$ & 894 & 751 & 637 & $-106{,}4$ & $-101{,}9$ & $-82{,}8$ \\
-    $+0{,}87$ & 994 & 873 & 784 & $-78{,}3$ & $-84{,}8$ & $-57{,}6$ \\
+    $-0.94$ & 609 & 869 & 649 & $-119.6$ & $-207.8$ & $-3.4$ \\
+    $-0.72$ & 461 & 527 & 489 & $12.6$ & $9.6$ & $-6.8$ \\
+    $-0.48$ & 351 & 360 & 384 & $11.1$ & $2.4$ & $-2.6$ \\
+    $-0.24$ & 225 & 219 & 214 & $9.2$ & $2.5$ & $-0.3$ \\
+    $0.00$ & 124 & 102 & 64 & $1.6$ & $0.6$ & $0.1$ \\
+    $+0.23$ & 215 & 157 & 82 & $-51.6$ & $-17.5$ & $-5.5$ \\
+    $+0.45$ & 531 & 381 & 263 & $-111.5$ & $-56.6$ & $-20.4$ \\
+    $+0.67$ & 894 & 751 & 637 & $-106.4$ & $-101.9$ & $-82.8$ \\
+    $+0.87$ & 994 & 873 & 784 & $-78.3$ & $-84.8$ & $-57.6$ \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -698,18 +704,18 @@ jednak dodatnie.
 \paragraph{Część urojona i pętle w jednej ćwiartce.}
 Przy dodatniej polaryzacji \(\mathrm{Im}\,Y\) jest ujemne (\SIrange{-5}{-112}{mS}): prąd opóźnia się,
 a stan zwiększa konduktancję przy wzroście napięcia (\(\Delta G>0\), tendencja typu SET). Przy
-\SIrange{-0,72}{-0,24}{V} i \SIrange{10}{100}{Hz} jest małe i dodatnie (\SIrange{+2}{+13}{mS},
+\SIrange{-0.72}{-0.24}{V} i \SIrange{10}{100}{Hz} jest małe i dodatnie (\SIrange{+2}{+13}{mS},
 tendencja typu RESET), a przy zerowej polaryzacji bliskie zeru. Takie przeciwne zachowanie jest zgodne
 z bipolarnym przełączaniem rezystywnym. Gdy offset przekracza amplitudę, pętla jest otwarta i leży
 w jednej ćwiartce (rys.~\ref{fig:ss-petle}), z kierunkiem obiegu zgodnym ze znakiem \(\mathrm{Im}\,Y\).
-Na 95 takich nagraniach pole pętli i \(\pi|U_1|^2\,\mathrm{Im}\,Y\) ze wzoru~\eqref{eq:ss-petla}
-zgadzają się z medianą różnicy 0,03\,\% i w granicach 2\,\% dla 99\,\% nagrań: pętla w jednej ćwiartce
+Na 95 takich rejestracjach pole pętli i \(\pi|U_1|^2\,\mathrm{Im}\,Y\) ze wzoru~\eqref{eq:ss-petla}
+zgadzają się z medianą różnicy 0.03\,\% i w granicach 2\,\% dla 99\,\% rejestracji: pętla w jednej ćwiartce
 i część urojona admitancji to ten sam efekt.
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.75\linewidth]{report/small_signal/figures/loops.pdf}
-  \caption{Pętle \(i\)--\(v\) uśrednione po okresie przy amplitudzie zadanej \SI{0,2}{V} dla wybranych
+  \caption{Pętle \(i\)--\(v\) uśrednione po okresie przy amplitudzie zadanej \SI{0.2}{V} dla wybranych
     offsetów (kolumny) i częstotliwości (wiersze). Czerwony: obieg przeciwny do ruchu wskazówek zegara
     (prąd opóźniony); niebieski: zgodny (prąd wyprzedza). Tylko kolumna z zerowym offsetem jest ściśnięta.}
   \label{fig:ss-petle}
@@ -717,15 +723,15 @@ i część urojona admitancji to ten sam efekt.
 
 \paragraph{Jednobiegunowy model stanu.}
 Przy dodatniej polaryzacji dopasowanie~\eqref{eq:ss-onepole} daje \(\Delta G=\SIrange{101}{263}{mS}\)
-i \(\tau=\SIrange{1,1}{3,9}{ms}\), czyli gałąź \(R_\mathrm{L}\approx\SIrange{4}{10}{\ohm}\) w szeregu
-z \(L\approx\SIrange{7}{15}{mH}\), równoległą do \(1/G\); przy \SI{-0,72}{} i \SI{-0,48}{V} małe ujemne
+i \(\tau=\SIrange{1.1}{3.9}{ms}\), czyli gałąź \(R_\mathrm{L}\approx\SIrange{4}{10}{\ohm}\) w szeregu
+z \(L\approx\SIrange{7}{15}{mH}\), równoległą do \(1/G\); przy \SI{-0.72}{} i \SI{-0.48}{V} małe ujemne
 \(\Delta G\). Obie granice, \(G\) i \(G+\Delta G\), są dodatnie przy każdej rozdzielonej polaryzacji
 (rys.~\ref{fig:ss-biegun}), co potwierdza lokalną pasywność. Model dobrze opisuje jednak tylko
-\(\mathrm{Re}\,Y\): przy \SI{+0,67}{} i \SI{+0,87}{V} zmierzone \(\mathrm{Im}\,Y\) jest prawie płaskie od
+\(\mathrm{Re}\,Y\): przy \SI{+0.67}{} i \SI{+0.87}{V} zmierzone \(\mathrm{Im}\,Y\) jest prawie płaskie od
 \SI{10}{Hz} do \SI{1}{kHz}, czego jeden biegun nie daje. Wskazuje to na rozkład stałych czasowych, więc
 z dopasowania należy brać tylko znaki \(\Delta G\) i granice konduktancji. Podobnie seria bez offsetu
 daje \(\tau\approx\SI{14}{ms}\), o rząd wielkości więcej niż w siatce, a nachylenie stałoprądowe przy
-dodatniej polaryzacji (\SI{1,41}{S}) przekracza \(\mathrm{Re}\,Y(\SI{10}{Hz})\approx\SIrange{0,89}{0,99}{S}\):
+dodatniej polaryzacji (\SI{1.41}{S}) przekracza \(\mathrm{Re}\,Y(\SI{10}{Hz})\approx\SIrange{0.89}{0.99}{S}\):
 część konduktancji dodają zmiany stanu wolniejsze niż \SI{10}{Hz}.
 
 \begin{figure}[htbp]
@@ -741,52 +747,52 @@ część konduktancji dodają zmiany stanu wolniejsze niż \SI{10}{Hz}.
 W czasie podtrzymania napięcie jest stałe, a prąd nadal rośnie (rys.~\ref{fig:ss-relaksacja}):
 \begin{itemize}[leftmargin=*]
   \item \textbf{konduktancja rośnie w każdym podtrzymaniu}: po skoku (RampDown) 4--9-krotnie w ciągu
-        pół sekundy, np.\ z \SI{56}{} do \SI{378}{mS} przy \SI{+0,46}{V}, zgodnie z \(\Delta G>0\) przy
+        pół sekundy, np.\ z \SI{56}{} do \SI{378}{mS} przy \SI{+0.46}{V}, zgodnie z \(\Delta G>0\) przy
         dodatniej polaryzacji;
-  \item \textbf{stan końcowy wyznacza napięcie, nie droga}: po \SI{0,48}{s} RampUp i RampDown osiągają
-        tę samą konduktancję z dokładnością 2,5\,\%, choć startują z wartości różnych 3--8-krotnie;
+  \item \textbf{stan końcowy wyznacza napięcie, nie droga}: po \SI{0.48}{s} RampUp i RampDown osiągają
+        tę samą konduktancję z dokładnością 2.5\,\%, choć startują z wartości różnych 3--8-krotnie;
   \item \textbf{nie ma jednej stałej czasowej}: \(\tau\) pojedynczej funkcji wykładniczej rośnie
         z oknem obserwacji, od ok.\ \SI{5}{ms} dla podtrzymania \SI{10}{ms} do ok.\ \SI{100}{ms} dla
-        \SI{0,48}{s}, w przybliżeniu jak (długość podtrzymania)\(^{0,7}\); rozciągnięta funkcja daje
-        \(\beta=0{,}84\)--\(0{,}95\);
+        \SI{0.48}{s}, w przybliżeniu jak (długość podtrzymania)\(^{0.7}\); rozciągnięta funkcja daje
+        \(\beta=0.84\)--\(0.95\);
   \item \textbf{wyższe napięcie relaksuje szybciej}: przy \SI{1}{Hz} \(\tau\) (RampDown) maleje
-        ze \SI{144}{} do \SI{99}{} i \SI{64}{ms} przy \SI{+0,24}{}, \SI{+0,46}{} i \SI{+0,68}{V}.
+        ze \SI{144}{} do \SI{99}{} i \SI{64}{ms} przy \SI{+0.24}{}, \SI{+0.46}{} i \SI{+0.68}{V}.
 \end{itemize}
-Relaksacja jest powtarzalna: trzy serie rampowe nagrane w odstępach kilku godzin dają przy \SI{+0,46}{V}
+Relaksacja jest powtarzalna: trzy serie rampowe zarejestrowane w odstępach kilku godzin dają przy \SI{+0.46}{V}
 \(\tau=\SIrange{88}{99}{ms}\) (RampDown). Dynamika stanu obejmuje więc co najmniej dwie dekady czasu, od
-milisekund do ponad \SI{0,5}{s}, co tłumaczy płaską część urojoną admitancji. Moc w czasie podtrzymania
-sięga ok.\ \SI{0,2}{W}, więc samonagrzewanie może przyczyniać się do tego wzrostu; tych danych nie da się
+milisekund do ponad \SI{0.5}{s}, co tłumaczy płaską część urojoną admitancji. Moc w czasie podtrzymania
+sięga ok.\ \SI{0.2}{W}, więc samonagrzewanie może przyczyniać się do tego wzrostu; tych danych nie da się
 użyć do rozdzielenia stanu cieplnego i jonowego.
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.7\linewidth]{report/small_signal/figures/relaxation.pdf}
   \caption{Relaksacja konduktancji cięciwowej \(i/v\) przy stałym napięciu. (a, b) Konduktancja względem
-    czasu od początku podtrzymania przy \SI{+0,46}{V}, jedna krzywa na długość podtrzymania.
+    czasu od początku podtrzymania przy \SI{+0.46}{V}, jedna krzywa na długość podtrzymania.
     (c) Stała czasowa pojedynczej funkcji wykładniczej względem długości podtrzymania (pełne: RampDown,
     puste: RampUp; kolor: napięcie). (d) Konduktancja na początku i na końcu podtrzymania.}
   \label{fig:ss-relaksacja}
 \end{figure}
 
 \paragraph{Niezawodność.}
-Siatka skończyła się, gdy nagranie z offsetem \SI{-1}{V} i amplitudą \SI{1,0}{V} doprowadziło prąd do
-ograniczenia \SI{1}{A}; w kolejnych nagraniach \(|Y|\approx\SI{3}{mS}\), czyli urządzenie przełączyło się
-w stan niemal nieprzewodzący albo utracono kontakt. Admitancje obu połówek nagrania różnią się o 2,8\,\%
+Siatka skończyła się, gdy rejestracja z offsetem \SI{-1}{V} i amplitudą \SI{1.0}{V} doprowadziła prąd do
+ograniczenia \SI{1}{A}; w kolejnych rejestracjach \(|Y|\approx\SI{3}{mS}\), czyli urządzenie przełączyło się
+w stan niemal nieprzewodzący albo utracono kontakt. Admitancje obu połówek rejestracji różnią się o 2.8\,\%
 (mediana). Lokalną pasywność wykazano tylko w paśmie \SI{10}{Hz}--\SI{1}{kHz}.
 
 
 \section{Podsumowanie i dalsze prace}
 
 \begin{itemize}[leftmargin=*]
-  \item Własny układ pomiarowy (do \SI{1,5}{A}, dowolne wymuszenie) pozwolił zarejestrować 63 nagrania
-        wielkosygnałowe (\SIrange{0,5}{200}{Hz}, \SIrange{0,2}{1,5}{V}); wszystkie wykazują ściśnięte pętle
+  \item Własny układ pomiarowy (do \SI{1.5}{A}, dowolne wymuszenie) pozwolił wykonać 63 rejestracje
+        wielkosygnałowe (\SIrange{0.5}{200}{Hz}, \SIrange{0.2}{1.5}{V}); wszystkie wykazują ściśnięte pętle
         histerezy. Urządzenie jest niskoomowe (\SIrange{2}{14}{\ohm}), przełącza się stopniowo
-        (on/off 1,1--4,2) i wykazuje zależność od historii.
+        (on/off 1.1--4.2) i wykazuje zależność od historii.
   \item Większa amplituda poszerza pętlę i rozdziela stany; większa częstotliwość wygasza pamięć przy małym
         napięciu, a histereza przy dużym napięciu utrzymuje się do \SI{100}{Hz}. Przewodzenie jest bliskie
         omowemu, bez dominującej statycznej bariery Schottky'ego.
-  \item Spośród sześciu modeli kompaktowych najlepszy i najbardziej niezawodny jest memdioda (mediana NRMSE
-        3,7\,\% na okresie uśrednionym), drugi Yakopcic; JART i Stanford są numerycznie kruche. Dane wyznaczają
+  \item Spośród sześciu modeli kompaktowych najlepsza i najbardziej niezawodna jest memdioda (mediana NRMSE
+        3.7\,\% na okresie uśrednionym), drugi Yakopcic; JART i Stanford są numerycznie kruche. Dane wyznaczają
         dobrze rezystancję szeregową (ok.\ \SI{2}{\ohm}) i cieplną (rzędu \SI{e2}{K/W}); powolnego dryfu
         nie oddaje żaden model.
   \item Memrystor jest \textbf{lokalnie pasywny} w całym zmierzonym zakresie (\(\mathrm{Re}\,Y\ge\SI{64}{mS}\)).
